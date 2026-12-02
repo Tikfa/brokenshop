@@ -3,917 +3,391 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TIKFA — Persian Creator Universe</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090911">
+<title>TIKFA | دنیای تیک‌تاکرهای فارسی</title>
 <style>
-:root{
- --bg:#09090e;
- --panel:#111119;
- --panel2:#171722;
- --line:rgba(255,255,255,.09);
- --white:#f8f7ff;
- --muted:#9291a4;
- --pink:#ff397c;
- --purple:#8d5cff;
- --cyan:#55d9ff;
- --green:#45d69a;
- --radius:22px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
- background:var(--bg);
- color:var(--white);
- font-family:'Vazirmatn',sans-serif;
- overflow-x:hidden;
-}
-button,input,textarea{font-family:inherit}
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#090911;--panel:#12121f;--panel2:#191827;--line:#29283a;--text:#f7f4ff;--muted:#9693aa;--pink:#fa3e9c;--purple:#8c5cff;--cyan:#46d9e9}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 85% 0%,#271239 0,transparent 35%),var(--bg);color:var(--text);font-family:'Vazirmatn',sans-serif}
+button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-a{text-decoration:none;color:inherit}
-.container{width:min(1200px,92%);margin:auto}
-.glow{
- position:fixed;pointer-events:none;z-index:-1;
- width:500px;height:500px;border-radius:50%;
- filter:blur(140px);opacity:.13;
-}
-.glow.one{background:var(--purple);top:-220px;right:-180px}
-.glow.two{background:var(--pink);bottom:0;left:-250px}
-button{transition:.25s}
-button:hover{transform:translateY(-2px)}
-/* NAVIGATION */
-header{
- position:sticky;top:0;z-index:80;
- padding:15px 0;
- background:rgba(9,9,14,.83);
- backdrop-filter:blur(22px);
- border-bottom:1px solid rgba(255,255,255,.04);
-}
-.navbox{
- min-height:70px;padding:10px 17px;
- display:flex;align-items:center;justify-content:space-between;
- gap:18px;background:rgba(255,255,255,.045);
- border:1px solid var(--line);border-radius:19px;
-}
-.logo{font-size:27px;font-weight:900;letter-spacing:-1.5px}
+.container{width:min(1180px,93%);margin:auto}
+header{position:sticky;top:0;z-index:30;padding:12px 0;background:#090911e8;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}
+.navbox{display:flex;align-items:center;gap:20px;padding:11px 15px;background:#151421;border:1px solid #ffffff14;border-radius:18px}
+.logo{font-size:27px;font-weight:900;letter-spacing:-1px;direction:ltr;white-space:nowrap}
 .logo span{color:var(--pink)}
-.logo small{display:block;font-size:8px;letter-spacing:3px;color:var(--muted);font-weight:600}
-.navlinks{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-.navlinks a{
- color:#aaa8b9;font-size:12px;font-weight:700;
- padding:11px 13px;border-radius:11px;
-}
-.navlinks a:hover,.navlinks a.active{
- color:white;background:rgba(255,255,255,.09);
-}
-.nav-actions{display:flex;gap:8px}
-.btn{
- border:1px solid var(--line);border-radius:12px;
- padding:11px 17px;font-size:12px;font-weight:800;
- color:white;background:var(--panel2);
-}
-.btn-primary{
- border:0;background:linear-gradient(110deg,var(--pink),#a74cff);
- box-shadow:0 7px 25px rgba(255,57,124,.2);
-}
-.btn-outline{background:transparent}
-.btn:hover{filter:brightness(1.15)}
-/* HERO */
-.hero{padding:90px 0 65px;position:relative}
-.hero-grid{
- display:grid;grid-template-columns:1.1fr .9fr;
- align-items:center;gap:50px;
-}
-.eyebrow{
- display:inline-flex;align-items:center;gap:9px;
- color:#ff8db2;background:rgba(255,57,124,.09);
- border:1px solid rgba(255,57,124,.2);
- border-radius:30px;padding:9px 14px;
- font-size:11px;font-weight:800;
-}
-.pulse{
- width:7px;height:7px;border-radius:50%;
- background:var(--pink);box-shadow:0 0 12px var(--pink);
-}
-.hero h1{
- font-size:clamp(42px,6vw,75px);
- font-weight:900;line-height:1.35;
- letter-spacing:-2px;margin:23px 0 15px;
-}
-.gradient-text{
- background:linear-gradient(100deg,#ff4c92,#a77aff,#58d9ff);
- -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.hero-desc{
- max-width:580px;color:var(--muted);
- font-size:14px;line-height:2.5;
-}
-.hero-actions{display:flex;gap:12px;margin-top:27px;flex-wrap:wrap}
-.hero-art{
- min-height:390px;position:relative;
- display:flex;align-items:center;justify-content:center;
-}
-.art-ring{
- position:absolute;width:320px;height:320px;
- border:1px solid rgba(255,255,255,.13);
- border-radius:50%;animation:spin 35s linear infinite;
-}
-.art-ring:before,.art-ring:after{
- content:"";position:absolute;width:10px;height:10px;
- border-radius:50%;background:var(--pink);
- box-shadow:0 0 20px var(--pink);
-}
-.art-ring:before{top:30px;left:65px}
-.art-ring:after{bottom:30px;right:55px;background:var(--cyan)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.art-card{
- width:245px;height:300px;border-radius:28px;
- background:linear-gradient(145deg,#26203c,#13121c);
- border:1px solid rgba(255,255,255,.15);
- box-shadow:0 25px 80px rgba(0,0,0,.5);
- transform:rotate(-5deg);padding:17px;position:relative;
-}
-.art-card img{
- width:100%;height:190px;object-fit:cover;
- border-radius:17px;filter:saturate(.8);
-}
-.art-card h3{margin-top:13px;font-size:17px}
-.art-card p{font-size:10px;color:var(--muted)}
-.art-chip{
- position:absolute;background:#201a30;
- border:1px solid var(--line);padding:12px 16px;
- border-radius:14px;font-size:11px;font-weight:800;
- box-shadow:0 10px 35px #0008;
-}
-.chip-one{top:55px;right:0}
-.chip-two{bottom:60px;left:0}
-.art-chip b{color:var(--pink)}
-/* SEARCH */
-.search-wrap{
- display:flex;gap:10px;max-width:650px;
- padding:8px;background:#15151f;
- border:1px solid var(--line);border-radius:16px;
- margin-top:30px;
-}
-.search-wrap input{
- flex:1;min-width:0;border:0;outline:0;
- color:white;background:transparent;padding:10px;
- font-size:13px;
-}
-.search-wrap input::placeholder{color:#777487}
-/* STATS */
-.stats{
- display:grid;grid-template-columns:repeat(4,1fr);
- gap:13px;margin:25px 0 65px;
-}
-.stat{
- background:linear-gradient(145deg,#15151f,#101018);
- border:1px solid var(--line);border-radius:17px;
- padding:21px;text-align:center;
-}
-.stat strong{font-size:26px;font-weight:900;display:block}
-.stat span{font-size:11px;color:var(--muted)}
-.stat:nth-child(2) strong{color:var(--pink)}
-.stat:nth-child(3) strong{color:var(--purple)}
-.stat:nth-child(4) strong{color:var(--cyan)}
-/* SECTIONS */
-.section{padding:30px 0 55px}
-.section-heading{
- display:flex;justify-content:space-between;
- align-items:end;gap:15px;margin-bottom:24px;
-}
-.section-heading h2{font-size:23px;font-weight:900}
-.section-heading p{font-size:11px;color:var(--muted);margin-top:6px}
-.section-heading a{font-size:11px;color:#ff7ca6;font-weight:800}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.filter{
- padding:9px 14px;border:1px solid var(--line);
- background:var(--panel);border-radius:30px;
- color:var(--muted);font-size:11px;font-weight:700;
-}
-.filter.active,.filter:hover{
- background:rgba(255,57,124,.13);
- border-color:rgba(255,57,124,.4);color:#ff8db2;
-}
-/* CREATOR CARDS */
-.creators{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.creator{
- background:linear-gradient(150deg,#171722,#101018);
- border:1px solid var(--line);border-radius:20px;
- overflow:hidden;position:relative;transition:.3s;
-}
-.creator:hover{
- transform:translateY(-7px);
- border-color:rgba(255,57,124,.35);
- box-shadow:0 18px 45px #0005;
-}
-.creator-cover{
- height:100px;position:relative;
- background:linear-gradient(120deg,#3e2258,#17172a);
-}
-.creator-cover:after{
- content:"";position:absolute;inset:0;
- background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);
-}
-.creator-content{padding:0 16px 17px;text-align:center}
-.creator-avatar{
- width:78px;height:78px;object-fit:cover;
- border-radius:50%;border:4px solid #171722;
- margin-top:-41px;position:relative;
-}
-.creator h3{font-size:15px;margin-top:9px}
-.verified{color:var(--cyan);font-size:12px}
-.handle{font-size:11px;color:var(--muted);direction:ltr}
-.creator-bio{
- color:#a6a4b4;font-size:10px;line-height:2;
- margin-top:10px;min-height:38px;
-}
-.creator-metrics{
- display:flex;justify-content:center;gap:23px;
- margin:14px 0;color:var(--muted);font-size:10px;
-}
-.creator-metrics strong{display:block;color:white;font-size:14px}
-.card-actions{display:flex;gap:7px}
-.follow-btn,.view-btn{
- flex:1;border:1px solid var(--line);border-radius:10px;
- padding:9px 5px;font-size:10px;font-weight:800;
-}
-.follow-btn{background:linear-gradient(100deg,var(--pink),#a34cff);color:white;border:0}
-.follow-btn.following{background:#292535;color:#d3c7ff}
-.view-btn{background:transparent;color:#c5c2d0}
-.creator-badge{
- position:absolute;top:12px;right:12px;
- background:#171722cc;border:1px solid var(--line);
- border-radius:20px;padding:5px 9px;font-size:9px;
-}
-/* FEATURED */
-.featured{
- border:1px solid rgba(141,92,255,.25);
- background:linear-gradient(110deg,#211632,#141421 65%,#1e1524);
- border-radius:24px;padding:30px;
- display:grid;grid-template-columns:1fr auto;
- gap:20px;align-items:center;overflow:hidden;
-}
-.featured h2{font-size:24px}
-.featured p{color:var(--muted);font-size:12px;line-height:2.2;margin:10px 0}
-.featured-label{font-size:10px;color:#c4a4ff;font-weight:800}
-.featured-icon{font-size:65px;opacity:.85}
-/* RANKING */
-.ranking{
- background:var(--panel);border:1px solid var(--line);
- border-radius:20px;overflow:hidden;
-}
-.rank{
- display:flex;align-items:center;gap:15px;
- padding:15px 20px;border-bottom:1px solid var(--line);
-}
-.rank:last-child{border:0}
-.rank-number{font-weight:900;color:#88849b;width:25px}
-.rank:nth-child(1) .rank-number{color:#ffc95c}
-.rank:nth-child(2) .rank-number{color:#c8d0df}
-.rank:nth-child(3) .rank-number{color:#d68e5c}
-.rank img{width:48px;height:48px;border-radius:50%;object-fit:cover}
-.rank-info{flex:1}
-.rank-info strong{font-size:13px;display:block}
-.rank-info small{font-size:10px;color:var(--muted)}
-.rank-count{font-size:11px;font-weight:800}
-/* NEW CREATORS */
-.new-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.new-card{
- background:var(--panel);border:1px solid var(--line);
- border-radius:17px;padding:16px;display:flex;
- align-items:center;gap:13px;
-}
-.new-card img{width:54px;height:54px;border-radius:15px;object-fit:cover}
-.new-card strong{font-size:12px;display:block}
-.new-card small{font-size:10px;color:var(--muted)}
-.new-label{margin-right:auto;color:var(--green);font-size:9px}
-/* CATEGORIES */
-.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:11px}
-.category{
- background:var(--panel);border:1px solid var(--line);
- border-radius:16px;padding:19px 10px;text-align:center;
- transition:.25s;cursor:pointer;
-}
-.category:hover{border-color:var(--purple);transform:translateY(-4px)}
-.category-icon{font-size:24px;display:block;margin-bottom:9px}
-.category strong{font-size:11px}
-/* PAGES */
-.page{display:none;min-height:70vh;padding:50px 0 80px}
-.page.active{display:block}
-.page-title{font-size:28px;font-weight:900}
-.page-sub{color:var(--muted);font-size:12px;margin:8px 0 25px}
-.empty{
- text-align:center;padding:45px 20px;
- border:1px dashed var(--line);border-radius:18px;
- color:var(--muted);font-size:12px;background:var(--panel);
-}
-.request{
- display:flex;align-items:center;gap:14px;
- padding:17px;background:var(--panel);
- border:1px solid var(--line);border-radius:16px;margin-bottom:12px;
-}
-.request img{width:55px;height:55px;object-fit:cover;border-radius:50%}
-.request-info{flex:1;min-width:0}
-.request-info strong{font-size:13px;display:block}
-.request-info small{color:var(--muted);font-size:10px}
-.status{font-size:10px;padding:7px 10px;border-radius:20px;background:#352b17;color:#ffd37b}
-/* PROFILE */
-.profile-hero{
- background:linear-gradient(120deg,#281b40,#151522);
- border:1px solid var(--line);border-radius:22px;
- padding:30px;display:flex;align-items:center;gap:22px;
-}
-.profile-hero img{width:105px;height:105px;border-radius:25px;object-fit:cover}
-.profile-hero h1{font-size:25px}
-.profile-hero p{color:var(--muted);font-size:12px;margin-top:6px}
-.profile-bio{
- margin-top:18px;padding:24px;background:var(--panel);
- border:1px solid var(--line);border-radius:18px;
-}
-.profile-bio h3{font-size:16px;margin-bottom:12px}
-.profile-bio p{color:#aaa8b9;font-size:12px;line-height:2.5}
-/* MODAL */
-.modal-bg{
- display:none;position:fixed;inset:0;z-index:150;
- background:#000b;backdrop-filter:blur(10px);
- align-items:center;justify-content:center;padding:15px;
-}
-.modal-bg.show{display:flex}
-.modal{
- width:min(560px,100%);max-height:90vh;overflow:auto;
- background:#15151f;border:1px solid var(--line);
- border-radius:23px;padding:25px;
- box-shadow:0 30px 100px #0009;
-}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.modal-head h2{font-size:20px}
-.close{
- width:35px;height:35px;border:1px solid var(--line);
- background:#252431;color:white;border-radius:10px;font-size:19px;
-}
-.notice{
- background:rgba(255,57,124,.08);
- border:1px solid rgba(255,57,124,.2);
- border-radius:14px;padding:17px;
- color:#f2b1c9;font-size:12px;line-height:2.3;
-}
-.form-group{margin-top:16px}
-.form-group label{display:block;font-size:11px;font-weight:800;margin-bottom:8px}
-.form-group input,.form-group textarea{
- width:100%;padding:13px;border-radius:11px;
- border:1px solid var(--line);background:#0e0e16;
- color:white;outline:none;font-size:12px;
-}
-.form-group input:focus,.form-group textarea:focus{border-color:var(--pink)}
-.form-group textarea{height:160px;resize:vertical;line-height:2}
+nav{display:flex;align-items:center;gap:5px;flex:1;justify-content:center}
+nav a{color:#aaa7bc;text-decoration:none;padding:10px 15px;border-radius:11px;font-size:13px;transition:.2s}
+nav a:hover,nav a.active{background:#ffffff0d;color:white}
+.nav-actions{margin-right:auto;white-space:nowrap}
+.btn{border:0;border-radius:12px;padding:11px 17px;color:white;font-weight:800;background:linear-gradient(110deg,var(--purple),var(--pink));box-shadow:0 7px 25px #a044aa2c}
+.btn:hover{filter:brightness(1.12)}
+.btn.secondary{background:#ffffff0b;border:1px solid var(--line);box-shadow:none}
+.hero{padding:75px 0 40px;display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}
+.eyebrow{display:inline-flex;color:#ff85c0;background:#fa3e9c12;border:1px solid #fa3e9c36;padding:7px 13px;border-radius:30px;font-size:12px}
+.hero h1{font-size:clamp(38px,5vw,65px);line-height:1.4;margin:20px 0 12px;font-weight:900}
+.gradient{background:linear-gradient(100deg,#ff5cae,#a98aff,#57dce8);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero p{color:var(--muted);line-height:2.3;max-width:570px;font-size:14px}
+.hero-actions{display:flex;gap:12px;margin-top:25px;flex-wrap:wrap}
+.hero-art{min-height:330px;position:relative;display:grid;place-items:center}
+.orbit{width:260px;height:260px;border-radius:50%;border:1px solid #a15bff44;position:absolute;box-shadow:0 0 90px #a15bff17,inset 0 0 60px #a15bff13}
+.orbit:before,.orbit:after{content:"";position:absolute;inset:25px;border:1px dashed #fa3e9c55;border-radius:50%}
+.orbit:after{inset:55px;border-color:#46d9e966}
+.hero-card{position:relative;width:245px;padding:18px;border-radius:24px;background:linear-gradient(145deg,#242039,#141320);border:1px solid #ffffff22;transform:rotate(-5deg);box-shadow:0 25px 70px #0008}
+.hero-card img{width:100%;height:185px;object-fit:cover;border-radius:16px}
+.hero-card strong{display:block;margin-top:12px}
+.hero-card small{color:var(--muted)}
+.floating{position:absolute;background:#211d32;border:1px solid #ffffff20;padding:12px 16px;border-radius:13px;font-size:12px;box-shadow:0 15px 35px #0006}
+.float-one{top:35px;right:0}.float-two{bottom:35px;left:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:15px 0 45px}
+.stat{padding:20px;background:#11111d;border:1px solid var(--line);border-radius:17px}
+.stat strong{display:block;font-size:25px}.stat span{font-size:12px;color:var(--muted)}
+section{padding:30px 0 48px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:23px}
+.section-head h2{margin:0;font-size:25px}
+.section-head p{color:var(--muted);font-size:12px;margin:7px 0 0}
+.searchbar{display:flex;gap:10px;margin-bottom:20px}
+input,textarea,select{width:100%;background:#0d0d17;color:white;border:1px solid var(--line);border-radius:12px;padding:13px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--purple)}
+.creator-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.creator{background:linear-gradient(155deg,#171625,#10101a);border:1px solid var(--line);border-radius:19px;overflow:hidden;cursor:pointer;transition:.25s}
+.creator:hover{transform:translateY(-6px);border-color:#a15bff99;box-shadow:0 15px 35px #0005}
+.creator-cover{height:105px;background:linear-gradient(120deg,#34204e,#7c2d66,#222b52);position:relative}
+.creator-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#11111d,transparent)}
+.creator-avatar{width:78px;height:78px;border-radius:22px;object-fit:cover;border:3px solid #191725;position:absolute;right:17px;top:62px;z-index:1}
+.creator-info{padding:43px 17px 17px}
+.creator-name{font-weight:800;font-size:15px}
+.creator-user{font-size:11px;color:var(--muted);direction:ltr;text-align:right;margin-top:3px}
+.creator-bio{font-size:11px;color:#aaa7bc;line-height:1.9;height:42px;overflow:hidden;margin:12px 0}
+.creator-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px}
+.followers{font-size:12px;color:#f7a0d0}
+.rank{font-size:11px;color:#d6c4ff;background:#8c5cff20;padding:5px 9px;border-radius:8px}
+.profile{display:none;padding:30px 0 65px}
+.profile-top{background:linear-gradient(130deg,#21172e,#141321 65%);border:1px solid var(--line);border-radius:25px;overflow:hidden}
+.profile-banner{height:180px;background:linear-gradient(115deg,#47205d,#9b3675,#243d65)}
+.profile-main{padding:0 30px 28px;display:flex;align-items:end;gap:20px;flex-wrap:wrap}
+.profile-avatar{width:130px;height:130px;border:5px solid #171522;border-radius:27px;object-fit:cover;margin-top:-65px;position:relative}
+.profile-details{flex:1;min-width:200px;padding-top:15px}
+.profile-details h1{font-size:27px;margin:0}
+.profile-details p{color:var(--muted);margin:4px 0;direction:ltr;text-align:right}
+.profile-actions{display:flex;gap:9px;flex-wrap:wrap}
+.profile-bio{color:#c5c1d2;line-height:2.2;font-size:14px;margin-top:20px;width:100%}
+.profile-numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;width:100%}
+.profile-number{background:#ffffff08;border:1px solid #ffffff12;border-radius:13px;padding:15px}
+.profile-number strong{display:block;font-size:21px}
+.profile-number span{color:var(--muted);font-size:11px}
+.back{margin-bottom:18px}
+.ranking-list{display:grid;gap:10px}
+.rank-row{display:flex;align-items:center;gap:14px;padding:13px;background:var(--panel);border:1px solid var(--line);border-radius:15px;cursor:pointer}
+.rank-row:hover{border-color:var(--purple)}
+.rank-row img{width:49px;height:49px;object-fit:cover;border-radius:13px}
+.rank-number{font-weight:900;color:#c7a5ff;width:27px}
+.rank-count{margin-right:auto;color:#f5a0d0;font-size:12px}
+.empty{color:var(--muted);text-align:center;padding:35px}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px;text-align:center}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:50;align-items:center;justify-content:center;padding:15px}
+.modal.show{display:flex}
+.modal-box{width:min(570px,100%);max-height:90vh;overflow:auto;background:#151421;border:1px solid #ffffff22;border-radius:22px;padding:25px}
+.modal-box h2{margin-top:0}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.photo-upload{
- border:1px dashed #565064;border-radius:15px;
- padding:20px;text-align:center;background:#101019;cursor:pointer;
-}
-.photo-upload img{
- width:90px;height:90px;object-fit:cover;
- border-radius:50%;display:none;margin:0 auto 10px;
-}
-.photo-upload input{display:none}
-.photo-upload span{font-size:11px;color:var(--muted)}
-.word-count{display:block;font-size:10px;color:var(--muted);margin-top:8px}
-.word-count.valid{color:var(--green)}
-.word-count.invalid{color:#ff718c}
-.submit-btn{width:100%;margin-top:20px}
-.success{
- display:none;background:#123426;color:#78e4b2;
- border-radius:12px;padding:14px;font-size:12px;margin-top:14px;
-}
-footer{border-top:1px solid var(--line);padding:35px 0;margin-top:35px}
-.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}
-.footer-inner p{color:var(--muted);font-size:10px}
-.footer-logo{font-size:23px;font-weight:900}
-.footer-logo span{color:var(--pink)}
-/* RESPONSIVE */
-@media(max-width:950px){
- .hero-grid{grid-template-columns:1fr}
- .hero-art{min-height:340px}
- .creators{grid-template-columns:repeat(2,1fr)}
- .categories{grid-template-columns:repeat(3,1fr)}
- .navbox{flex-wrap:wrap}
- .navlinks{order:3;width:100%;justify-content:center}
-}
-@media(max-width:600px){
- .hero{padding:55px 0 30px}
- .hero h1{font-size:43px}
- .hero-art{min-height:300px;transform:scale(.85)}
- .stats{grid-template-columns:repeat(2,1fr)}
- .creators{gap:10px}
- .creator-content{padding:0 9px 12px}
- .new-grid{grid-template-columns:1fr}
- .categories{grid-template-columns:repeat(2,1fr)}
- .navlinks a{font-size:10px;padding:8px}
- .nav-actions .btn{padding:9px 11px}
- .featured{grid-template-columns:1fr}
- .featured-icon{display:none}
- .profile-hero{flex-direction:column;text-align:center}
- .form-grid{grid-template-columns:1fr}
- .footer-inner{flex-direction:column;text-align:center}
-}
+.field{margin:12px 0}
+.field label{display:block;font-size:12px;color:#c4c0d4;margin-bottom:7px}
+.full{grid-column:1/-1}
+.rules{background:#ffffff08;padding:15px;border-radius:13px;color:#bbb7cb;font-size:12px;line-height:2}
+.word-count{font-size:11px;color:var(--muted);text-align:left;margin-top:5px}
+.notice{padding:13px;background:#46d9e914;border:1px solid #46d9e933;color:#8deaf0;border-radius:12px;font-size:12px;margin:13px 0}
+@media(max-width:850px){.creator-grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-art{min-height:290px}.navbox{gap:8px;flex-wrap:wrap}.nav-actions{margin-right:0}}
+@media(max-width:520px){.container{width:94%}.navbox{justify-content:space-between}.logo{font-size:23px}nav{order:3;width:100%;justify-content:space-around;gap:0}nav a{padding:8px;font-size:11px}.nav-actions .btn{padding:9px 11px;font-size:11px}.hero{padding-top:45px}.stats{gap:7px}.stat{padding:13px}.stat strong{font-size:20px}.creator-grid{gap:10px}.creator-info{padding-right:12px;padding-left:12px}.creator-name{font-size:13px}.profile-main{padding:0 17px 20px}.profile-avatar{width:100px;height:100px}.profile-details h1{font-size:22px}.profile-numbers{gap:7px}.profile-number{padding:10px}.profile-number strong{font-size:17px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}}
 </style>
 </head>
 <body>
-
-<div class="glow one"></div>
-<div class="glow two"></div>
-
 <header>
- <div class="container">
-  <div class="navbox">
-   <a class="logo" href="#" onclick="showPage('home');return false">
-    TIK<span>FA</span><small>CREATOR UNIVERSE</small>
-   </a>
-   <nav class="navlinks">
-    <a href="#" class="active" data-page="home" onclick="showPage('home');return false">خانه</a>
-    <a href="#creators" onclick="showPage('home');return false">اکسپلور</a>
-    <a href="#ranking" onclick="showPage('home');return false">رتبه‌بندی</a>
-    <a href="#" onclick="openRegister();return false">ثبت تیک‌تاکر</a>
-    <a href="#" data-page="requests" onclick="showPage('requests');return false">درخواست‌های من</a>
-   </nav>
-   <div class="nav-actions">
-    <button class="btn btn-outline" onclick="showPage('favorites')">علاقه‌مندی‌ها</button>
-    <button class="btn btn-primary" onclick="openRegister()">+ ثبت تیک‌تاکر</button>
-   </div>
-  </div>
- </div>
+<div class="container">
+<div class="navbox">
+<div class="logo">TIK<span>FA</span></div>
+<nav>
+<a href="#home" id="nav-home" class="active" onclick="showPage('home')">خانه</a>
+<a href="#creators" id="nav-creators" onclick="showPage('creators')">اکسپلور</a>
+<a href="#ranking" id="nav-ranking" onclick="showPage('ranking')">رتبه‌بندی</a>
+<a href="#requests" id="nav-requests" onclick="showPage('requests')">درخواست‌های من</a>
+</nav>
+<div class="nav-actions">
+<button class="btn" onclick="openRegister()">＋ ثبت تیک‌تاکر</button>
+</div>
+</div>
+</div>
 </header>
 
-<main>
-<section id="homePage">
-<div class="container">
- <div class="hero">
-  <div class="hero-grid">
-   <div>
-    <div class="eyebrow"><span class="pulse"></span> دنیای سازندگان محتوای فارسی</div>
-    <h1>ستاره‌های دنیای<br><span class="gradient-text">تیک‌تاک فارسی</span></h1>
-    <p class="hero-desc">
-     تیک‌فا جایی برای کشف چهره‌های جدید، شناخت سازندگان محتوای فارسی و دنبال کردن مسیر رشد آن‌هاست.
-     سازنده موردعلاقه‌ات را پیدا کن و بخشی از جامعه تیک‌فا باش.
-    </p>
-    <div class="hero-actions">
-     <button class="btn btn-primary" onclick="document.getElementById('creators').scrollIntoView({behavior:'smooth'})">کشف تیک‌تاکرها ↙</button>
-     <button class="btn btn-outline" onclick="openRegister()">پروفایل خودت را ثبت کن</button>
-    </div>
-    <div class="search-wrap">
-     <input id="searchInput" placeholder="جستجوی نام، آیدی یا دسته‌بندی..." oninput="renderCreators()">
-     <button class="btn btn-primary" onclick="renderCreators()">جستجو</button>
-    </div>
-   </div>
-   <div class="hero-art">
-    <div class="art-ring"></div>
-    <div class="art-card">
-     <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600" alt="Creator">
-     <h3>CREATOR SPOTLIGHT</h3>
-     <p>DISCOVER YOUR NEXT FAVORITE</p>
-    </div>
-    <div class="art-chip chip-one">✦ <b>TOP CREATOR</b></div>
-    <div class="art-chip chip-two">TIKFA <b>UNIVERSE</b> ✧</div>
-   </div>
-  </div>
- </div>
-
- <div class="stats">
-  <div class="stat"><strong>۱۲۰+</strong><span>پروفایل ثبت‌شده</span></div>
-  <div class="stat"><strong>۲۵K+</strong><span>دنبال‌کننده جامعه</span></div>
-  <div class="stat"><strong>۸۵۰+</strong><span>بازدید روزانه</span></div>
-  <div class="stat"><strong>۲۴/۷</strong><span>دسترسی به دانشنامه</span></div>
- </div>
-
- <section class="section" id="creators">
-  <div class="section-heading">
-   <div><h2>اکسپلور تیک‌فا</h2><p>سازندگان محتوایی که باید بشناسی</p></div>
-   <a href="#" onclick="document.getElementById('searchInput').focus();return false">جستجوی تیک‌تاکرها ←</a>
-  </div>
-  <div class="filters">
-   <button class="filter active" data-filter="all" onclick="setFilter('all',this)">همه</button>
-   <button class="filter" data-filter="Gaming" onclick="setFilter('Gaming',this)">گیمینگ</button>
-   <button class="filter" data-filter="Entertainment" onclick="setFilter('Entertainment',this)">سرگرمی</button>
-   <button class="filter" data-filter="Lifestyle" onclick="setFilter('Lifestyle',this)">لایف‌استایل</button>
-   <button class="filter" data-filter="Music" onclick="setFilter('Music',this)">موسیقی</button>
-  </div>
-  <div class="creators" id="creatorGrid"></div>
- </section>
-
- <section class="section">
-  <div class="featured">
-   <div>
-    <div class="featured-label">✦ TIKFA COMMUNITY</div>
-    <h2>تو هم می‌تونی بخشی از تیک‌فا باشی!</h2>
-    <p>پروفایل خودت را ثبت کن، بیوگرافی و دستاوردهایت را معرفی کن و در میان تیک‌تاکرهای فارسی دیده شو.</p>
-    <button class="btn btn-primary" onclick="openRegister()">شروع ثبت پروفایل ←</button>
-   </div>
-   <div class="featured-icon">✧</div>
-  </div>
- </section>
-
- <section class="section" id="ranking">
-  <div class="section-heading">
-   <div><h2>تالار برترین‌ها</h2><p>رتبه‌بندی نمایشی بر اساس آمار نمونه</p></div>
-   <span class="featured-label">TOP CREATORS</span>
-  </div>
-  <div class="ranking" id="rankingList"></div>
- </section>
-
- <section class="section">
-  <div class="section-heading">
-   <div><h2>تازه‌واردهای تیک‌فا</h2><p>چهره‌های جدید این جامعه</p></div>
-  </div>
-  <div class="new-grid" id="newCreators"></div>
- </section>
-
- <section class="section">
-  <div class="section-heading">
-   <div><h2>دسته‌بندی محتوا</h2><p>دنبال چه نوع محتوایی هستی؟</p></div>
-  </div>
-  <div class="categories">
-   <div class="category" onclick="chooseCategory('Gaming')"><span class="category-icon">🎮</span><strong>گیمینگ</strong></div>
-   <div class="category" onclick="chooseCategory('Entertainment')"><span class="category-icon">✦</span><strong>سرگرمی</strong></div>
-   <div class="category" onclick="chooseCategory('Music')"><span class="category-icon">♫</span><strong>موسیقی</strong></div>
-   <div class="category" onclick="chooseCategory('Lifestyle')"><span class="category-icon">◈</span><strong>لایف‌استایل</strong></div>
-   <div class="category" onclick="chooseCategory('Sports')"><span class="category-icon">⚽</span><strong>ورزشی</strong></div>
-   <div class="category" onclick="chooseCategory('Education')"><span class="category-icon">✎</span><strong>آموزشی</strong></div>
-  </div>
- </section>
+<main class="container">
+<div id="homePage">
+<div class="hero">
+<div>
+<div class="eyebrow">✦ جامعه تیک‌تاکرهای فارسی‌زبان</div>
+<h1>دنیای تیک‌تاکرهای<br><span class="gradient">فارسی اینجاست.</span></h1>
+<p>تیک‌تاکرهای مورد علاقه‌ات رو پیدا کن، پروفایلشون رو ببین و در جامعه تیکفا دنبالشون کن. اینجا جای دیده‌شدن سازنده‌های محتوای فارسیه.</p>
+<div class="hero-actions">
+<button class="btn" onclick="showPage('creators')">کشف تیک‌تاکرها ←</button>
+<button class="btn secondary" onclick="openRegister()">ثبت پروفایل من</button>
 </div>
+</div>
+<div class="hero-art">
+<div class="orbit"></div>
+<div class="hero-card">
+<img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500" alt="Creator">
+<strong>دنیای سازنده‌ها</strong><small>Discover Persian Creators</small>
+</div>
+<div class="floating float-one">✦ پروفایل‌های برتر</div>
+<div class="floating float-two">♡ جامعه تیکفا</div>
+</div>
+</div>
+<div class="stats">
+<div class="stat"><strong id="statCreators">۰</strong><span>تیک‌تاکر نمونه</span></div>
+<div class="stat"><strong>۲۴/۷</strong><span>دسترسی به پروفایل‌ها</span></div>
+<div class="stat"><strong>۱۰۰٪</strong><span>تمرکز بر محتوای فارسی</span></div>
+</div>
+<section>
+<div class="section-head"><div><h2>محبوب‌ترین تیک‌تاکرها</h2><p>مرتب‌شده بر اساس تعداد فالوور تیک‌تاک</p></div><button class="btn secondary" onclick="showPage('creators')">مشاهده همه</button></div>
+<div class="creator-grid" id="homeCreators"></div>
 </section>
+</div>
 
-<section class="page" id="requestsPage">
- <div class="container">
-  <h1 class="page-title">درخواست‌های من</h1>
-  <p class="page-sub">وضعیت درخواست‌های ارسال‌شده را بررسی کن.</p>
-  <div id="myRequests"></div>
- </div>
+<div id="creatorsPage" style="display:none">
+<section>
+<div class="section-head"><div><h2>اکسپلور تیکفا</h2><p>پر‌فالوورترین تیک‌تاکرها در ابتدای فهرست قرار دارند.</p></div></div>
+<div class="searchbar"><input id="searchInput" placeholder="جستجوی نام یا آیدی تیک‌تاکر..." oninput="renderCreators()"></div>
+<div class="creator-grid" id="creatorGrid"></div>
 </section>
+</div>
 
-<section class="page" id="favoritesPage">
- <div class="container">
-  <h1 class="page-title">علاقه‌مندی‌های من</h1>
-  <p class="page-sub">پروفایل‌هایی که ذخیره کرده‌ای.</p>
-  <div class="creators" id="favoriteGrid"></div>
- </div>
-</section>
+<div id="profilePage" class="profile">
+<button class="btn secondary back" onclick="showPage('creators')">→ بازگشت به اکسپلور</button>
+<div id="profileContent"></div>
+</div>
 
-<section class="page" id="profilePage">
- <div class="container" id="profileContent"></div>
+<div id="rankingPage" style="display:none">
+<section>
+<div class="section-head"><div><h2>رتبه‌بندی تیکفا</h2><p>رتبه‌بندی نمونه بر اساس فالوور تیک‌تاک</p></div></div>
+<div class="ranking-list" id="rankingList"></div>
 </section>
+</div>
+
+<div id="requestsPage" style="display:none">
+<section>
+<div class="section-head"><div><h2>درخواست‌های من</h2><p>وضعیت درخواست‌های ثبت پروفایل شما</p></div></div>
+<div id="myRequests"></div>
+</section>
+</div>
 </main>
 
-<footer>
- <div class="container footer-inner">
-  <div><div class="footer-logo">TIK<span>FA</span></div><p>دانشنامه سازندگان محتوای فارسی</p></div>
-  <p>© 2026 TIKFA. All rights reserved.</p>
-  <p>ساخته‌شده برای جامعه تیک‌تاک فارسی</p>
- </div>
-</footer>
+<footer><div class="container">TIKFA — جامعه تیک‌تاکرهای فارسی‌زبان</div></footer>
 
-<!-- REGISTER MODAL -->
-<div class="modal-bg" id="registerModal">
- <div class="modal">
-  <div class="modal-head">
-   <h2 id="modalTitle">ثبت تیک‌تاکر در TIKFA</h2>
-   <button class="close" onclick="closeRegister()">×</button>
-  </div>
-  <div id="rules">
-   <div class="notice">
-    <strong>درود دوست عزیز!</strong><br>
-    برای ثبت یک تیک‌تاکر در دانشنامه TIKFA، حساب موردنظر باید حداقل
-    <b>۵۰۰ فالوور</b> و <b>۱۰۰۰ لایک مجموع</b> داشته باشد.
-    <br>بیوگرافی باید حداقل ۱۰۰ کلمه باشد. اطلاعات پس از ارسال توسط مدیریت بررسی می‌شود.
-   </div>
-   <button class="btn btn-primary submit-btn" onclick="showRegisterForm()">پذیرفتم و ادامه می‌دهم</button>
-  </div>
-
-  <form id="creatorForm" style="display:none" onsubmit="submitCreator(event)">
-   <div class="form-group">
-    <label>تصویر پروفایل تیک‌تاکر</label>
-    <label class="photo-upload" for="profilePhoto">
-     <img id="photoPreview" alt="پیش‌نمایش عکس">
-     <span id="photoPlaceholder">＋ انتخاب تصویر پروفایل<br>JPG / PNG / WEBP - حداکثر ۲ مگابایت</span>
-     <input type="file" id="profilePhoto" accept="image/png,image/jpeg,image/webp" onchange="previewPhoto(event)">
-    </label>
-   </div>
-   <div class="form-group">
-    <label>نام کاربری تیک‌تاک</label>
-    <input id="username" placeholder="مثلاً thejavad" required>
-   </div>
-   <div class="form-grid">
-    <div class="form-group">
-     <label>تعداد فالوورها</label>
-     <input id="followers" type="number" min="500" placeholder="حداقل 500" required>
-    </div>
-    <div class="form-group">
-     <label>مجموع لایک‌ها</label>
-     <input id="likes" type="number" min="1000" placeholder="حداقل 1000" required>
-    </div>
-   </div>
-   <div class="form-group">
-    <label>لینک پروفایل تیک‌تاک</label>
-    <input id="profileLink" type="url" placeholder="https://www.tiktok.com/@username" required>
-   </div>
-   <div class="form-group">
-    <label>دسته‌بندی اصلی</label>
-    <select id="category" style="width:100%;padding:13px;background:#0e0e16;color:white;border:1px solid var(--line);border-radius:11px">
-     <option value="Gaming">گیمینگ</option>
-     <option value="Entertainment">سرگرمی</option>
-     <option value="Lifestyle">لایف‌استایل</option>
-     <option value="Music">موسیقی</option>
-     <option value="Sports">ورزشی</option>
-     <option value="Education">آموزشی</option>
-    </select>
-   </div>
-   <div class="form-group">
-    <label>بیوگرافی کامل تیک‌تاکر</label>
-    <textarea id="bio" placeholder="معرفی کامل، شروع فعالیت، سبک تولید محتوا، دستاوردها، علایق و اطلاعات عمومی تیک‌تاکر را بنویس..." required></textarea>
-    <small id="wordCount" class="word-count">تعداد کلمات: ۰ از ۱۰۰</small>
-   </div>
-   <div class="success" id="successMessage">درخواست شما ثبت شد و در انتظار بررسی مدیریت است.</div>
-   <button type="submit" class="btn btn-primary submit-btn" id="submitButton">ارسال درخواست</button>
-  </form>
- </div>
+<div class="modal" id="registerModal">
+<div class="modal-box">
+<div id="registerStep1">
+<h2>درود! به تیکفا خوش اومدی ✦</h2>
+<p style="color:var(--muted);font-size:13px">قبل از ثبت پروفایل، قوانین زیر رو بخون.</p>
+<div class="rules">
+۱. فقط تیک‌تاکرهای فارسی‌زبان امکان ثبت درخواست دارند.<br>
+۲. حداقل ۵۰۰ فالوور و ۱۰۰۰ لایک مجموع لازم است.<br>
+۳. اطلاعات باید صحیح و قابل بررسی باشند.<br>
+۴. بیوگرافی کامل باید حداقل ۱۰۰ کلمه باشد.<br>
+۵. پروفایل بعد از بررسی و تأیید مدیریت منتشر می‌شود.
+</div>
+<div style="display:flex;gap:10px;margin-top:20px">
+<button class="btn" onclick="goRegisterForm()">پذیرفتم و ادامه</button>
+<button class="btn secondary" onclick="closeRegister()">انصراف</button>
+</div>
+</div>
+<div id="registerStep2" style="display:none">
+<h2>ثبت درخواست تیک‌تاکر</h2>
+<div class="notice">درخواست شما پس از ارسال برای بررسی مدیریت ذخیره می‌شود.</div>
+<form id="creatorForm">
+<div class="form-grid">
+<div class="field full"><label>تصویر پروفایل</label><input type="file" id="photo" accept="image/*" required></div>
+<div class="field"><label>نام نمایشی</label><input id="name" required placeholder="نام شما"></div>
+<div class="field"><label>آیدی تیک‌تاک</label><input id="username" required placeholder="@username"></div>
+<div class="field"><label>تعداد فالوور</label><input id="followers" type="number" min="500" required></div>
+<div class="field"><label>مجموع لایک‌ها</label><input id="likes" type="number" min="1000" required></div>
+<div class="field full"><label>لینک پروفایل تیک‌تاک</label><input id="profileUrl" type="url" required placeholder="https://www.tiktok.com/@username"></div>
+<div class="field full"><label>دسته‌بندی محتوا</label><select id="category"><option>سرگرمی</option><option>گیمینگ</option><option>آموزشی</option><option>ولاگ</option><option>موسیقی</option><option>طنز</option><option>سبک زندگی</option><option>سایر</option></select></div>
+<div class="field full"><label>بیوگرافی کامل (حداقل ۱۰۰ کلمه)</label><textarea id="bio" rows="6" required placeholder="درباره خودت، محتوایی که تولید می‌کنی و مسیر فعالیتت بنویس..." oninput="countWords()"></textarea><div class="word-count" id="wordCount">۰ از ۱۰۰ کلمه</div></div>
+</div>
+<button class="btn" type="submit" style="width:100%;margin-top:10px">ارسال درخواست</button>
+<button class="btn secondary" type="button" style="width:100%;margin-top:8px" onclick="closeRegister()">انصراف</button>
+</form>
+</div>
+</div>
 </div>
 
 <script>
-const STORAGE_KEY='tikfa_v2_submissions';
-const FAV_KEY='tikfa_v2_favorites';
-const FOLLOW_KEY='tikfa_v2_follows';
-
-const sampleCreators=[
- {id:'thejavad',name:'TheJavad',username:'thejavad',followers:12000,likes:8000,category:'Gaming',bio:'سازنده محتوای فارسی در زمینه بازی و سرگرمی. علاقه‌مند به دنیای گیمینگ و تولید محتوای ویدیویی.',image:'https://i.pravatar.cc/300?img=12',verified:true},
- {id:'armin',name:'Armin',username:'armin',followers:25000,likes:19000,category:'Entertainment',bio:'تولیدکننده محتوای سرگرمی و ویدیوهای کوتاه برای مخاطبان فارسی‌زبان.',image:'https://i.pravatar.cc/300?img=11',verified:true},
- {id:'sina',name:'Sina',username:'sina',followers:8000,likes:5000,category:'Music',bio:'فعال در زمینه موسیقی و ویدیوهای خلاقانه و سرگرم‌کننده.',image:'https://i.pravatar.cc/300?img=13',verified:false},
- {id:'nilou',name:'Nilou',username:'nilou',followers:31000,likes:27000,category:'Lifestyle',bio:'سازنده محتوای سبک زندگی و روزمره با جامعه مخاطبان فارسی‌زبان.',image:'https://i.pravatar.cc/300?img=47',verified:true},
- {id:'reza',name:'Reza',username:'reza',followers:6700,likes:4000,category:'Sports',bio:'علاقه‌مند به ورزش و تولید محتوای ورزشی.',image:'https://i.pravatar.cc/300?img=15',verified:false},
- {id:'parsa',name:'Parsa',username:'parsa',followers:15000,likes:11000,category:'Gaming',bio:'تولیدکننده ویدیوهای بازی و سرگرمی برای جامعه گیمینگ.',image:'https://i.pravatar.cc/300?img=14',verified:false},
- {id:'sara',name:'Sara',username:'sara',followers:19000,likes:14000,category:'Lifestyle',bio:'تولیدکننده محتوای سبک زندگی و ویدیوهای روزمره.',image:'https://i.pravatar.cc/300?img=44',verified:false},
- {id:'amir',name:'Amir',username:'amir',followers:9500,likes:7000,category:'Education',bio:'محتوای آموزشی و نکات کاربردی برای مخاطبان فارسی‌زبان.',image:'https://i.pravatar.cc/300?img=60',verified:false}
+const creators=[
+{id:1,name:"آرین گیم",username:"@arian.game",followers:2500000,likes:18000000,category:"گیمینگ",bio:"من آرین هستم و در زمینه بازی‌های ویدیویی، سرگرمی و لحظات جذاب گیمینگ محتوا تولید می‌کنم. هدفم ساختن لحظات شاد و هیجان‌انگیز برای مخاطبانم است.",photo:"https://i.pravatar.cc/300?img=12",url:"https://www.tiktok.com/"},
+{id:2,name:"سارا",username:"@sara.daily",followers:1800000,likes:12000000,category:"ولاگ",bio:"سلام، من سارا هستم. اینجا از روزمرگی‌ها، تجربه‌های جدید، سبک زندگی و اتفاقات جالب روزانه‌ام محتوا می‌سازم. خوشحالم که بخشی از این جامعه هستید.",photo:"https://i.pravatar.cc/300?img=47",url:"https://www.tiktok.com/"},
+{id:3,name:"پارسا کریمی",username:"@parsa.fun",followers:950000,likes:8500000,category:"طنز",bio:"من پارسا هستم و عاشق ساخت ویدیوهای طنز و سرگرم‌کننده‌ام. تلاش می‌کنم با ایده‌های تازه و ویدیوهای کوتاه، روز بهتری برای مخاطبانم بسازم.",photo:"https://i.pravatar.cc/300?img=11",url:"https://www.tiktok.com/"},
+{id:4,name:"نگار",username:"@negar.art",followers:620000,likes:4300000,category:"هنر",bio:"هنر و خلاقیت بخش مهمی از زندگی من است. در صفحه‌ام طراحی، ایده‌های هنری و روند ساخت آثارم را با شما به اشتراک می‌گذارم.",photo:"https://i.pravatar.cc/300?img=44",url:"https://www.tiktok.com/"},
+{id:5,name:"امیر",username:"@amir.tech",followers:410000,likes:2100000,category:"آموزشی",bio:"من امیر هستم و درباره تکنولوژی، ابزارهای دیجیتال و نکته‌های کاربردی دنیای اینترنت محتوا تولید می‌کنم. هدفم ساده‌کردن موضوعات پیچیده است.",photo:"https://i.pravatar.cc/300?img=13",url:"https://www.tiktok.com/"},
+{id:6,name:"هلیا",username:"@helia.music",followers:290000,likes:1900000,category:"موسیقی",bio:"موسیقی برای من راهی برای بیان احساسات و تجربه‌های زندگی است. در این صفحه اجراها و ویدیوهای مرتبط با موسیقی را منتشر می‌کنم.",photo:"https://i.pravatar.cc/300?img=49",url:"https://www.tiktok.com/"}
 ];
 
-let currentFilter='all';
-let selectedPhoto='';
-let creators=[...sampleCreators];
-
-function getData(key){
- try{return JSON.parse(localStorage.getItem(key)||'[]')}
- catch(e){return []}
+const $=id=>document.getElementById(id);
+const number=n=>new Intl.NumberFormat('fa-IR').format(n);
+function allCreators(){return [...creators].sort((a,b)=>b.followers-a.followers)}
+function creatorCard(c,i){
+return `<article class="creator" onclick="openProfile(${c.id})">
+<div class="creator-cover"></div>
+<img class="creator-avatar" src="${c.photo}" alt="${c.name}">
+<div class="creator-info">
+<div class="creator-name">${c.name}</div>
+<div class="creator-user">${c.username}</div>
+<div class="creator-bio">${c.bio}</div>
+<div class="creator-bottom">
+<span class="followers">♥ ${number(c.followers)} فالوور</span>
+<span class="rank">#${number(i+1)}</span>
+</div>
+</div>
+</article>`;
 }
-function saveData(key,data){
- localStorage.setItem(key,JSON.stringify(data));
-}
-function getRequests(){return getData(STORAGE_KEY)}
-function getFavorites(){return getData(FAV_KEY)}
-function getFollows(){return getData(FOLLOW_KEY)}
-function formatNumber(n){return Number(n).toLocaleString('fa-IR')}
-
-function showPage(page){
- ['home','requests','favorites','profile'].forEach(p=>{
-  const el=document.getElementById(p+'Page');
-  if(el)el.style.display=p===page?'block':'none';
-  if(el && el.classList.contains('page'))el.classList.toggle('active',p===page);
- });
- document.querySelectorAll('.navlinks a').forEach(a=>a.classList.remove('active'));
- const active=document.querySelector(`[data-page="${page}"]`);
- if(active)active.classList.add('active');
- if(page==='requests')renderRequests();
- if(page==='favorites')renderFavorites();
- window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function allCreators(){
- const approved=getRequests().filter(r=>r.status==='approved').map(r=>({
-  id:'request-'+r.id,name:r.username,username:r.username,
-  followers:r.followers,likes:r.likes,category:r.category,
-  bio:r.bio,image:r.photo,verified:false,link:r.link
- }));
- return [...sampleCreators,...approved];
-}
-
-function creatorCard(c){
- const follows=getFollows();
- const following=follows.includes(c.id);
- const favs=getFavorites();
- const favorite=favs.includes(c.id);
- return `
- <article class="creator">
-  <div class="creator-cover"></div>
-  <div class="creator-badge">${c.verified?'✦ VERIFIED':'CREATOR'}</div>
-  <div class="creator-content">
-   <img class="creator-avatar" src="${escapeHTML(c.image)}" alt="">
-   <h3>${escapeHTML(c.name)} ${c.verified?'<span class="verified">✓</span>':''}</h3>
-   <div class="handle">@${escapeHTML(c.username)}</div>
-   <p class="creator-bio">${escapeHTML(c.bio)}</p>
-   <div class="creator-metrics">
-    <div><strong>${formatNumber(c.followers)}</strong>فالوور</div>
-    <div><strong>${formatNumber(c.likes)}</strong>لایک</div>
-   </div>
-   <div class="card-actions">
-    <button class="follow-btn ${following?'following':''}" onclick="toggleFollow('${c.id}')">${following?'✓ دنبال می‌کنی':'+ دنبال کردن'}</button>
-    <button class="view-btn" onclick="openProfile('${c.id}')">پروفایل</button>
-    <button class="view-btn" aria-label="علاقه‌مندی" onclick="toggleFavorite('${c.id}')">${favorite?'♥':'♡'}</button>
-   </div>
-  </div>
- </article>`;
-}
-
 function renderCreators(){
- const query=document.getElementById('searchInput').value.trim().toLowerCase();
- const list=allCreators().filter(c=>{
-  const matchesCategory=currentFilter==='all'||c.category===currentFilter;
-  const matchesSearch=(c.name+' '+c.username+' '+c.bio).toLowerCase().includes(query);
-  return matchesCategory&&matchesSearch;
- });
- document.getElementById('creatorGrid').innerHTML=list.length?
- list.map(creatorCard).join(''):
- '<div class="empty" style="grid-column:1/-1">موردی پیدا نشد. عبارت دیگری جستجو کن.</div>';
+let q=($('searchInput')?.value||'').trim().toLowerCase();
+let list=allCreators().filter(c=>(c.name+c.username+c.category).toLowerCase().includes(q));
+$('creatorGrid').innerHTML=list.length?list.map((c,i)=>creatorCard(c,i)).join(''):'<div class="empty">نتیجه‌ای پیدا نشد.</div>';
 }
-
-function setFilter(category,button){
- currentFilter=category;
- document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
- button.classList.add('active');
- renderCreators();
-}
-function chooseCategory(category){
- currentFilter=category;
- document.querySelectorAll('.filter').forEach(b=>{
-  b.classList.toggle('active',b.dataset.filter===category);
- });
- document.getElementById('creators').scrollIntoView({behavior:'smooth'});
- renderCreators();
-}
-function toggleFollow(id){
- let follows=getFollows();
- follows=follows.includes(id)?follows.filter(x=>x!==id):[...follows,id];
- saveData(FOLLOW_KEY,follows);
- renderCreators();
- renderFavorites();
-}
-function toggleFavorite(id){
- let favs=getFavorites();
- favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];
- saveData(FAV_KEY,favs);
- renderCreators();
- renderFavorites();
-}
-function renderFavorites(){
- const favs=getFavorites();
- const list=allCreators().filter(c=>favs.includes(c.id));
- document.getElementById('favoriteGrid').innerHTML=list.length?
- list.map(creatorCard).join(''):
- '<div class="empty" style="grid-column:1/-1">هنوز تیک‌تاکری به علاقه‌مندی‌ها اضافه نکرده‌ای.</div>';
-}
-function openProfile(id){
- const c=allCreators().find(x=>x.id===id);
- if(!c)return;
- document.getElementById('profileContent').innerHTML=`
-  <div class="profile-hero">
-   <img src="${escapeHTML(c.image)}" alt="">
-   <div><h1>${escapeHTML(c.name)} ${c.verified?'✓':''}</h1>
-   <p>@${escapeHTML(c.username)} · ${formatNumber(c.followers)} فالوور</p>
-   <p>${formatNumber(c.likes)} لایک · ${escapeHTML(c.category)}</p>
-   <button class="btn btn-primary" style="margin-top:15px" onclick="toggleFollow('${c.id}')">دنبال کردن</button>
-   ${c.link?`<a class="btn btn-outline" style="display:inline-block;margin-top:15px" href="${escapeHTML(c.link)}" target="_blank" rel="noopener">پروفایل تیک‌تاک</a>`:''}
-   </div>
-  </div>
-  <div class="profile-bio"><h3>بیوگرافی</h3><p>${escapeHTML(c.bio)}</p></div>
- `;
- showPage('profile');
+function renderHome(){
+$('homeCreators').innerHTML=allCreators().slice(0,4).map((c,i)=>creatorCard(c,i)).join('');
+$('statCreators').textContent=number(creators.length);
 }
 function renderRanking(){
- const list=[...allCreators()].sort((a,b)=>b.followers-a.followers).slice(0,5);
- document.getElementById('rankingList').innerHTML=list.map((c,i)=>`
-  <div class="rank">
-   <span class="rank-number">${String(i+1).padStart(2,'0')}</span>
-   <img src="${escapeHTML(c.image)}" alt="">
-   <div class="rank-info"><strong>${escapeHTML(c.name)}</strong><small>@${escapeHTML(c.username)}</small></div>
-   <span class="rank-count">${formatNumber(c.followers)} فالوور</span>
-  </div>`).join('');
+$('rankingList').innerHTML=allCreators().map((c,i)=>`
+<div class="rank-row" onclick="openProfile(${c.id})">
+<span class="rank-number">#${number(i+1)}</span>
+<img src="${c.photo}" alt="">
+<div><b>${c.name}</b><div class="creator-user">${c.username}</div></div>
+<span class="rank-count">${number(c.followers)} فالوور</span>
+</div>`).join('');
 }
-function renderNew(){
- const list=allCreators().slice(-3).reverse();
- document.getElementById('newCreators').innerHTML=list.map(c=>`
-  <div class="new-card">
-   <img src="${escapeHTML(c.image)}" alt="">
-   <div><strong>${escapeHTML(c.name)}</strong><small>@${escapeHTML(c.username)}</small></div>
-   <span class="new-label">NEW ✦</span>
-  </div>`).join('');
+function showPage(page){
+['homePage','creatorsPage','profilePage','rankingPage','requestsPage'].forEach(id=>$(id).style.display='none');
+$(page+'Page').style.display='block';
+if(page==='home')renderHome();
+if(page==='creators')renderCreators();
+if(page==='ranking')renderRanking();
+if(page==='requests')renderRequests();
+document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+let active=$('nav-'+page);
+if(active)active.classList.add('active');
+window.location.hash=page;
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function openProfile(id){
+let c=creators.find(x=>x.id===id);
+if(!c)return;
+['homePage','creatorsPage','rankingPage','requestsPage'].forEach(x=>$(x).style.display='none');
+$('profilePage').style.display='block';
+$('profileContent').innerHTML=`
+<div class="profile-top">
+<div class="profile-banner"></div>
+<div class="profile-main">
+<img class="profile-avatar" src="${c.photo}" alt="${c.name}">
+<div class="profile-details">
+<h1>${c.name}</h1>
+<p>${c.username}</p>
+<span class="rank">${c.category}</span>
+</div>
+<div class="profile-actions">
+<button class="btn" onclick="window.open('${c.url}','_blank','noopener')">مشاهده در تیک‌تاک ↗</button>
+<button class="btn secondary" onclick="copyProfile('${c.username}')">کپی آیدی</button>
+</div>
+<div class="profile-bio">${c.bio}</div>
+<div class="profile-numbers">
+<div class="profile-number"><strong>${number(c.followers)}</strong><span>فالوور تیک‌تاک</span></div>
+<div class="profile-number"><strong>${number(c.likes)}</strong><span>مجموع لایک</span></div>
+<div class="profile-number"><strong>${c.category}</strong><span>دسته‌بندی</span></div>
+</div>
+</div>
+</div>`;
+document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+window.location.hash='profile-'+id;
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function copyProfile(text){
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(()=>alert('آیدی کپی شد')).catch(()=>alert(text));
+}else alert(text);
 }
 function openRegister(){
- document.getElementById('registerModal').classList.add('show');
- document.getElementById('rules').style.display='block';
- document.getElementById('creatorForm').style.display='none';
- document.getElementById('modalTitle').textContent='ثبت تیک‌تاکر در TIKFA';
- document.getElementById('successMessage').style.display='none';
- document.getElementById('submitButton').style.display='block';
+$('registerModal').classList.add('show');
+$('registerStep1').style.display='block';
+$('registerStep2').style.display='none';
 }
-function closeRegister(){document.getElementById('registerModal').classList.remove('show')}
-function showRegisterForm(){
- document.getElementById('rules').style.display='none';
- document.getElementById('creatorForm').style.display='block';
- document.getElementById('modalTitle').textContent='اطلاعات پروفایل';
+function closeRegister(){$('registerModal').classList.remove('show')}
+function goRegisterForm(){
+$('registerStep1').style.display='none';
+$('registerStep2').style.display='block';
 }
-function previewPhoto(event){
- const file=event.target.files[0];
- if(!file)return;
- if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
-  alert('فقط تصاویر JPG، PNG و WEBP مجاز هستند.');event.target.value='';return;
- }
- if(file.size>2*1024*1024){
-  alert('حجم عکس باید کمتر از ۲ مگابایت باشد.');event.target.value='';return;
- }
- const reader=new FileReader();
- reader.onload=()=>{
-  selectedPhoto=reader.result;
-  document.getElementById('photoPreview').src=selectedPhoto;
-  document.getElementById('photoPreview').style.display='block';
-  document.getElementById('photoPlaceholder').style.display='none';
- };
- reader.readAsDataURL(file);
+function countWords(){
+let n=$('bio').value.trim().split(/\s+/).filter(Boolean).length;
+$('wordCount').textContent=number(n)+' از ۱۰۰ کلمه';
+$('wordCount').style.color=n>=100?'#65e5b5':'#9290a8';
 }
-function countWords(text){
- return text.trim().split(/\s+/).filter(Boolean).length;
-}
-document.getElementById('bio').addEventListener('input',function(){
- const count=countWords(this.value);
- const el=document.getElementById('wordCount');
- el.textContent=`تعداد کلمات: ${formatNumber(count)} از ۱۰۰`;
- el.classList.toggle('valid',count>=100);
- el.classList.toggle('invalid',count>0&&count<100);
-});
-function submitCreator(event){
- event.preventDefault();
- const username=document.getElementById('username').value.trim().replace(/^@/,'');
- const followers=Number(document.getElementById('followers').value);
- const likes=Number(document.getElementById('likes').value);
- const link=document.getElementById('profileLink').value.trim();
- const category=document.getElementById('category').value;
- const bio=document.getElementById('bio').value.trim();
- const words=countWords(bio);
-
- if(!username){alert('نام کاربری را وارد کن.');return}
- if(followers<500){alert('حداقل ۵۰۰ فالوور لازم است.');return}
- if(likes<1000){alert('حداقل ۱۰۰۰ لایک لازم است.');return}
- if(!selectedPhoto){alert('عکس پروفایل را انتخاب کن.');return}
- if(!/^https?:\/\/(www\.)?tiktok\.com\/@/i.test(link)){alert('لینک معتبر پروفایل تیک‌تاک وارد کن.');return}
- if(words<100){alert(`بیوگرافی باید حداقل ۱۰۰ کلمه باشد. تعداد فعلی: ${words}`);return}
-
- const requests=getRequests();
- requests.unshift({
-  id:Date.now(),username,followers,likes,link,category,bio,
-  photo:selectedPhoto,status:'pending',
-  createdAt:new Date().toLocaleDateString('fa-IR')
- });
- try{saveData(STORAGE_KEY,requests)}
- catch(e){alert('فضای ذخیره مرورگر کافی نیست. عکس کوچک‌تری انتخاب کن.');return}
-
- document.getElementById('successMessage').style.display='block';
- document.getElementById('submitButton').style.display='none';
- document.getElementById('modalTitle').textContent='درخواست ارسال شد';
- document.getElementById('creatorForm').reset();
- selectedPhoto='';
- document.getElementById('photoPreview').style.display='none';
- document.getElementById('photoPlaceholder').style.display='block';
- document.getElementById('wordCount').textContent='تعداد کلمات: ۰ از ۱۰۰';
- document.getElementById('wordCount').className='word-count';
-}
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({
-  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- }[c]));
+function getRequests(){
+try{return JSON.parse(localStorage.getItem('tikfaRequests')||'[]')}
+catch{return []}
 }
 function renderRequests(){
- const area=document.getElementById('myRequests');
- const requests=getRequests();
- if(!requests.length){
-  area.innerHTML='<div class="empty">هنوز هیچ درخواستی ارسال نکرده‌ای.</div>';return;
- }
- area.innerHTML=requests.map(r=>`
-  <div class="request">
-   <img src="${escapeHTML(r.photo)}" alt="">
-   <div class="request-info">
-    <strong>@${escapeHTML(r.username)}</strong>
-    <small>${escapeHTML(r.createdAt)} · ${formatNumber(r.followers)} فالوور</small>
-   </div>
-   <span class="status">${r.status==='pending'?'در انتظار بررسی':r.status==='approved'?'تأیید شده':'رد شده'}</span>
-  </div>`).join('');
+let list=getRequests();
+$('myRequests').innerHTML=list.length?list.map(r=>`
+<div class="rank-row">
+<img src="${r.photo}" alt="">
+<div><b>${r.name}</b><div class="creator-user">${r.username}</div></div>
+<span class="rank-count">در انتظار بررسی</span>
+</div>`).join(''):'<div class="empty">هنوز درخواستی ثبت نکرده‌اید.</div>';
 }
-document.getElementById('registerModal').addEventListener('click',e=>{
- if(e.target===e.currentTarget)closeRegister();
+$('creatorForm').addEventListener('submit',e=>{
+e.preventDefault();
+let followers=+$('followers').value;
+let likes=+$('likes').value;
+let bio=$('bio').value.trim();
+let words=bio.split(/\s+/).filter(Boolean).length;
+let url=$('profileUrl').value.trim();
+if(followers<500||likes<1000){alert('حداقل ۵۰۰ فالوور و ۱۰۰۰ لایک لازم است.');return}
+if(words<100){alert('بیوگرافی باید حداقل ۱۰۰ کلمه باشد.');return}
+if(!/^https:\/\/(www\.)?tiktok\.com\/@/i.test(url)){alert('لطفاً لینک معتبر پروفایل تیک‌تاک وارد کنید.');return}
+let file=$('photo').files[0];
+if(!file){alert('لطفاً تصویر پروفایل انتخاب کنید.');return}
+if(file.size>1.5*1024*1024){alert('حجم عکس باید کمتر از ۱.۵ مگابایت باشد.');return}
+let reader=new FileReader();
+reader.onload=()=>{
+let req=getRequests();
+req.push({
+name:$('name').value.trim(),
+username:$('username').value.trim(),
+followers,likes,bio,url,
+category:$('category').value,
+photo:reader.result,
+status:'pending',
+createdAt:new Date().toISOString()
 });
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape')closeRegister();
+try{
+localStorage.setItem('tikfaRequests',JSON.stringify(req));
+alert('درخواست شما ثبت شد و در انتظار بررسی مدیریت است.');
+closeRegister();
+$('creatorForm').reset();
+countWords();
+showPage('requests');
+}catch{
+alert('فضای ذخیره‌سازی مرورگر کافی نیست. عکس کوچک‌تری انتخاب کنید.');
+}
+};
+reader.readAsDataURL(file);
 });
-
+$('registerModal').addEventListener('click',e=>{
+if(e.target===$('registerModal'))closeRegister();
+});
+renderHome();
 renderCreators();
 renderRanking();
-renderNew();
 </script>
 </body>
 </html>
