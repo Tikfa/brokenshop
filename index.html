@@ -472,7 +472,7 @@ footer{border-top:1px solid var(--line);padding:35px 0;margin-top:35px}
    </a>
    <nav class="navlinks">
     <a href="#" class="active" data-page="home" onclick="showPage('home');return false">خانه</a>
-    <a href="#creators" onclick="showPage('home');return false">اکسپلور</a>
+    <a href="./TIKFA_Explore_FIXED.html">اکسپلور</a>
     <a href="#ranking" onclick="showPage('home');return false">رتبه‌بندی</a>
     <a href="#" data-page="trends" onclick="showPage('trends');return false">ترندهای هفته</a>
     <a href="#" data-page="requests" onclick="showPage('requests');return false">درخواست‌های من</a>
@@ -500,7 +500,7 @@ footer{border-top:1px solid var(--line);padding:35px 0;margin-top:35px}
      با تشکر، تیم Founder
     </p>
     <div class="hero-actions">
-     <button class="btn btn-primary" onclick="document.getElementById('creators').scrollIntoView({behavior:'smooth'})">کشف تیک‌تاکرها ↙</button>
+     <a class="btn btn-primary" href="./TIKFA_Explore_FIXED.html">رفتن به اکسپلور ↗</a>
      <button class="btn btn-outline" onclick="openRegister()">پروفایل خودت را ثبت کن</button>
     </div>
     <div class="search-wrap">
@@ -527,20 +527,7 @@ footer{border-top:1px solid var(--line);padding:35px 0;margin-top:35px}
   <div class="stat"><strong>۲۴/۷</strong><span>دسترسی به دانشنامه</span></div>
  </div>
 
- <section class="section" id="creators">
-  <div class="section-heading">
-   <div><h2>اکسپلور تیک‌فا</h2><p>سازندگان محتوایی که باید بشناسی</p></div>
-   <a href="#" onclick="document.getElementById('searchInput').focus();return false">جستجوی تیک‌تاکرها ←</a>
-  </div>
-  <div class="filters">
-   <button class="filter active" data-filter="all" onclick="setFilter('all',this)">همه</button>
-   <button class="filter" data-filter="Gaming" onclick="setFilter('Gaming',this)">گیمینگ</button>
-   <button class="filter" data-filter="Entertainment" onclick="setFilter('Entertainment',this)">سرگرمی</button>
-   <button class="filter" data-filter="Lifestyle" onclick="setFilter('Lifestyle',this)">لایف‌استایل</button>
-   <button class="filter" data-filter="Music" onclick="setFilter('Music',this)">موسیقی</button>
-  </div>
-  <div class="creators" id="creatorGrid"></div>
- </section>
+
 
  <section class="section">
   <div class="featured">
@@ -790,13 +777,16 @@ function creatorCard(c){
 }
 
 function renderCreators(){
- const query=document.getElementById('searchInput').value.trim().toLowerCase();
+ const grid=document.getElementById('creatorGrid');
+ if(!grid)return; // فهرست اکسپلور در صفحه مستقل قرار دارد.
+ const search=document.getElementById('searchInput');
+ const query=search?search.value.trim().toLowerCase():'';
  const list=allCreators().filter(c=>{
   const matchesCategory=currentFilter==='all'||c.category===currentFilter;
   const matchesSearch=(c.name+' '+c.username+' '+c.bio).toLowerCase().includes(query);
   return matchesCategory&&matchesSearch;
  }).sort((a,b)=>Number(b.followers||0)-Number(a.followers||0));
- document.getElementById('creatorGrid').innerHTML=list.length?
+ grid.innerHTML=list.length?
  list.map(creatorCard).join(''):
  '<div class="empty" style="grid-column:1/-1">موردی پیدا نشد. عبارت دیگری جستجو کن.</div>';
 }
@@ -812,7 +802,8 @@ function chooseCategory(category){
  document.querySelectorAll('.filter').forEach(b=>{
   b.classList.toggle('active',b.dataset.filter===category);
  });
- document.getElementById('creators').scrollIntoView({behavior:'smooth'});
+ const section=document.getElementById('creators');
+ if(section)section.scrollIntoView({behavior:'smooth'});
  renderCreators();
 }
 function toggleFollow(id){
@@ -980,7 +971,6 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape')closeRegister();
 });
 
-renderCreators();
 renderRanking();
 renderNew();
 </script>
