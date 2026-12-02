@@ -1,450 +1,443 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080807">
-<title>رُیال | تجربه‌ای فراتر از طعم</title>
+<title>TIKFA | دانشنامه تیک‌تاک فارسی</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#080807;--panel:#11110f;--gold:#e8b65c;--gold2:#ffdc91;--text:#f8f4ec;--muted:#a7a197;--line:rgba(232,182,92,.22);--glass:rgba(20,19,16,.7)}
-/* Food selection themes */
-body[data-dish="burger"]{--bg:#160d08;--panel:#24140d;--gold:#e8a15c;--gold2:#ffd19a;--line:rgba(232,161,92,.28)}
-body[data-dish="pizza"]{--bg:#170b0b;--panel:#251111;--gold:#ed765f;--gold2:#ffc0a7;--line:rgba(237,118,95,.28)}
-body[data-dish="main"]{--bg:#0b100d;--panel:#121b15;--gold:#b7c88a;--gold2:#e1efb5;--line:rgba(183,200,138,.28)}
-body[data-dish="drink"]{--bg:#071316;--panel:#0d2024;--gold:#66d7d0;--gold2:#b2fff8;--line:rgba(102,215,208,.28)}
-body[data-dish="dessert"]{--bg:#180d17;--panel:#251326;--gold:#e5a0d4;--gold2:#ffd7f4;--line:rgba(229,160,212,.28)}
-body,header,.menu-section,.experience,.reservation,.testimonial,footer,.food-card,.food-card-top,.cart-drawer{transition:background-color .35s,color .35s,border-color .35s}
-.food-photo{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:1;transition:transform .5s,opacity .25s}
-.food-card-top.image-loading:after{content:"در حال بارگذاری تصویر…";position:absolute;z-index:0;color:var(--muted);font-size:12px}
-.food-card-top.image-loading{background:linear-gradient(135deg,var(--panel),var(--bg))}
-.food-card.selected{outline:2px solid var(--gold);outline-offset:2px}
-.food-card.selected .food-card-top:after{opacity:.3}
-.food-card:hover .food-photo{transform:scale(1.045)}
-.food-card-top .food-badge{z-index:2}
+:root {
+  --black:#171717;
+  --gray:#777;
+  --light:#f7f7f8;
+  --border:#ededed;
+  --purple:#7356ed;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Vazirmatn',sans-serif;
+  color:var(--black);
+  background:#fff;
+}
+button,input{font-family:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.container{width:min(1180px,92%);margin:auto}
 
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font-family:"Vazirmatn",Tahoma,sans-serif;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.23'/%3E%3C/svg%3E")}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}::selection{background:var(--gold);color:#15120b}.cursor-glow{position:fixed;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(232,182,92,.08),transparent 68%);pointer-events:none;transform:translate(-50%,-50%);z-index:1}.progress{position:fixed;top:0;right:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold),#fff0b5);z-index:99;box-shadow:0 0 12px var(--gold)}
-header{height:82px;position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 6vw;border-bottom:1px solid transparent;transition:.35s}header.scrolled{background:rgba(8,8,7,.78);backdrop-filter:blur(18px);border-color:var(--line)}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:-1px}.brand-mark{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:23px;box-shadow:0 0 24px #e8b65c22}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:400;letter-spacing:2px;margin-top:-5px}.nav{display:flex;gap:28px;align-items:center;color:#d8d1c5;font-size:13px}.nav a{transition:.25s}.nav a:hover{color:var(--gold)}.header-actions{display:flex;gap:10px;align-items:center}.icon-btn{height:42px;min-width:42px;border:1px solid var(--line);background:#ffffff04;color:white;border-radius:50%;position:relative}.cart-count{position:absolute;top:-5px;left:-4px;background:var(--gold);color:#17120a;font-size:10px;border-radius:20px;min-width:17px;height:17px;display:grid;place-items:center}.btn{border:0;border-radius:4px;padding:13px 23px;background:linear-gradient(115deg,#f8d98d,#c48a32);color:#171108;font-weight:800;box-shadow:0 7px 28px #e8b65c25;transition:transform .25s,box-shadow .25s}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 38px #e8b65c45}.btn-outline{background:transparent;border:1px solid var(--line);color:var(--gold);box-shadow:none}.menu-toggle{display:none}
-.hero{min-height:100vh;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:125px 8vw 80px;overflow:hidden;background:radial-gradient(ellipse at 70% 45%,#563a1826,transparent 48%),linear-gradient(115deg,#080807 20%,#100d08 100%)}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 65%,#08080755),linear-gradient(0deg,var(--bg),transparent 20%);pointer-events:none}.hero-grid{position:absolute;inset:0;opacity:.14;background-image:linear-gradient(#b28b4c18 1px,transparent 1px),linear-gradient(90deg,#b28b4c18 1px,transparent 1px);background-size:70px 70px;mask-image:linear-gradient(to bottom,black,transparent 80%);transform:perspective(700px) rotateX(58deg) scale(1.6);transform-origin:bottom}.hero-copy{position:relative;z-index:4;max-width:590px}.eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:12px;letter-spacing:2px;margin-bottom:25px}.eyebrow:before{content:"";width:36px;height:1px;background:var(--gold)}h1{font-size:clamp(42px,5.5vw,78px);line-height:1.28;letter-spacing:-2px;margin:0 0 22px;font-weight:900}.gold-text{color:var(--gold);text-shadow:0 0 32px #e8b65c22}.hero-copy p{color:#bcb5a9;line-height:2.2;font-size:15px;max-width:480px;margin-bottom:32px}.hero-buttons{display:flex;gap:14px;flex-wrap:wrap}.hero-meta{display:flex;gap:28px;margin-top:55px;padding-top:25px;border-top:1px solid var(--line);max-width:460px}.meta strong{display:block;color:var(--gold);font-size:22px}.meta span{font-size:11px;color:var(--muted)}
-.stage{height:min(680px,75vh);min-height:440px;position:relative;z-index:3;perspective:1000px;display:grid;place-items:center}.stage-halo{position:absolute;width:72%;aspect-ratio:1;border-radius:50%;border:1px solid #e8b65c22;box-shadow:0 0 80px #d9942820,inset 0 0 80px #d9942810;animation:halo 10s linear infinite}.stage-halo:before,.stage-halo:after{content:"";position:absolute;inset:9%;border:1px dashed #e8b65c2b;border-radius:50%;animation:halo 28s linear infinite reverse}.stage-halo:after{inset:-10%;border-style:solid;border-color:#e8b65c10;animation-duration:38s}.orbit{position:absolute;width:90%;aspect-ratio:1;border:1px solid transparent;border-top-color:#e8b65c66;border-bottom-color:#e8b65c25;border-radius:50%;transform:rotateX(68deg) rotateZ(-25deg);animation:orbit 14s linear infinite}.orbit.two{width:76%;transform:rotateX(68deg) rotateZ(45deg);animation-duration:19s;animation-direction:reverse}.food-visual{position:relative;width:min(100%,520px);aspect-ratio:1;display:grid;place-items:center;transform-style:preserve-3d;transition:transform .2s ease-out;animation:float 6s ease-in-out infinite}.food-visual:before{content:"";position:absolute;width:62%;height:12%;bottom:10%;background:#e5a23a;filter:blur(40px);opacity:.23;border-radius:50%}.burger{position:relative;width:68%;height:60%;transform-style:preserve-3d;filter:drop-shadow(0 30px 25px #0009)}.bun-top{position:absolute;top:7%;left:9%;width:82%;height:30%;border-radius:100px 100px 28px 28px;background:radial-gradient(ellipse at 30% 15%,#f8d58a,#c77a2a 50%,#6e3415 100%);box-shadow:inset 0 9px 12px #ffe2a255,inset 0 -9px 12px #5a2c1d99,0 7px 0 #5e2d16;transform:translateZ(35px);z-index:5}.sesame{position:absolute;width:7px;height:3px;background:#fff0b5;border-radius:50%;box-shadow:25px 17px #fff0b5,55px 3px #fff0b5,88px 22px #fff0b5,130px 11px #fff0b5,175px 22px #fff0b5,205px 4px #fff0b5,240px 18px #fff0b5,270px 6px #fff0b5;top:35%;left:17%;transform:rotate(-20deg);opacity:.8}.lettuce{position:absolute;top:35%;left:5%;width:90%;height:9%;z-index:4;background:linear-gradient(90deg,#3b691b,#8fbf3e,#305b1b);border-radius:40% 30% 50% 35%;clip-path:polygon(0 25%,7% 0,15% 40%,23% 4%,32% 38%,44% 0,53% 32%,66% 0,75% 37%,87% 2%,100% 28%,96% 100%,83% 65%,72% 100%,58% 68%,44% 100%,30% 68%,18% 100%,7% 65%)}.cheese{position:absolute;top:41%;left:10%;width:80%;height:9%;z-index:3;background:linear-gradient(90deg,#e69c20,#ffd75a,#c77b14);clip-path:polygon(0 0,100% 0,93% 100%,78% 80%,64% 100%,48% 80%,33% 100%,15% 82%,4% 100%);filter:drop-shadow(0 5px 3px #713e10)}.patty{position:absolute;top:47%;left:8%;width:84%;height:15%;border-radius:24px;background:repeating-linear-gradient(165deg,#2b1710 0 8px,#6c3520 9px 12px,#3b1b12 13px 20px);box-shadow:inset 0 8px 8px #a45b38,0 7px 0 #27140d,0 15px 12px #0008;z-index:2}.onion{position:absolute;top:59%;left:14%;width:72%;height:7%;border-radius:50%;background:linear-gradient(#c9a3ba,#f1d3e5,#96758d);z-index:2;box-shadow:0 5px 0 #6d4a5d}.bun-bottom{position:absolute;top:64%;left:12%;width:76%;height:17%;border-radius:12px 12px 42px 42px;background:linear-gradient(90deg,#a95620,#e9a54b,#9a4819);box-shadow:inset 0 8px 8px #ffdb8a55,0 12px 12px #0009;z-index:1}.floating-piece{position:absolute;z-index:6;font-size:clamp(30px,4vw,54px);filter:drop-shadow(0 10px 8px #0008);animation:piece 5s ease-in-out infinite}.piece1{top:15%;right:8%;transform:rotate(22deg)}.piece2{bottom:21%;left:5%;animation-delay:-2s}.piece3{top:28%;left:4%;font-size:36px;animation-delay:-1s}.piece4{right:3%;bottom:26%;font-size:32px;animation-delay:-3s}.stage-label{position:absolute;bottom:1%;right:0;background:#11100cbb;border:1px solid var(--line);padding:12px 18px;backdrop-filter:blur(12px);font-size:11px;color:var(--muted);z-index:5}.stage-label strong{color:var(--gold);display:block;font-size:14px}.scroll-note{position:absolute;bottom:34px;left:6vw;z-index:4;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:10px;letter-spacing:2px;writing-mode:vertical-rl}.scroll-note:after{content:"";height:50px;width:1px;background:linear-gradient(var(--gold),transparent);animation:scrollline 2s infinite}
-section{padding:110px 8vw;position:relative}.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:42px}.section-head h2{font-size:clamp(28px,3.5vw,46px);margin:12px 0 0;letter-spacing:-1px}.section-head p{color:var(--muted);max-width:390px;font-size:13px;line-height:2}.section-tag{color:var(--gold);font-size:11px;letter-spacing:2px}.menu-section{background:linear-gradient(180deg,#080807,#100e0a 50%,#080807)}.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}.filter{background:transparent;color:#bdb5a8;border:1px solid #ffffff18;padding:9px 17px;border-radius:30px;font-size:12px;transition:.25s}.filter.active,.filter:hover{background:var(--gold);color:#171108;border-color:var(--gold)}.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.food-card{position:relative;background:linear-gradient(145deg,#191712,#0d0c0a);border:1px solid #ffffff12;border-radius:8px;overflow:hidden;transition:transform .4s,border-color .4s;transform-style:preserve-3d}.food-card:hover{border-color:#e8b65c88;transform:translateY(-8px) rotateX(2deg)}.food-card-top{height:205px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 70%,#a66b282b,transparent 55%)}.food-card-top:before{content:"";position:absolute;width:170px;height:170px;border:1px solid #e8b65c18;border-radius:50%;box-shadow:0 0 0 20px #e8b65c06,0 0 0 40px #e8b65c04}.food-emoji{font-size:100px;filter:drop-shadow(0 18px 14px #0009);transition:transform .5s;transform:translateZ(35px)}.food-card:hover .food-emoji{transform:translateY(-8px) scale(1.08) rotate(-5deg)}.food-badge{position:absolute;top:15px;right:15px;border:1px solid var(--line);background:#08080799;color:var(--gold);padding:5px 9px;border-radius:2px;font-size:10px}.food-card-body{padding:20px}.food-card-body h3{margin:0 0 8px;font-size:17px}.food-card-body p{font-size:12px;color:var(--muted);line-height:1.9;margin:0 0 20px;min-height:44px}.food-card-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #ffffff12;padding-top:15px}.price{font-weight:800;color:var(--gold);font-size:16px}.price small{font-size:10px;color:var(--muted);font-weight:400}.add-btn{height:38px;width:38px;border-radius:50%;border:1px solid var(--line);color:var(--gold);background:transparent;font-size:20px;transition:.25s}.add-btn:hover{background:var(--gold);color:#111;transform:rotate(90deg)}.experience{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center;background:#0d0c09}.experience-art{height:450px;position:relative;display:grid;place-items:center;perspective:800px}.plate{width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#29251b 0 55%,#ded0b0 56% 60%,#8b795a 61% 64%,#211d15 65%);box-shadow:0 35px 45px #0009,0 0 0 1px #e8b65c22;transform:rotateX(60deg) rotateZ(-20deg);animation:platefloat 7s ease-in-out infinite}.plate-food{position:absolute;font-size:130px;filter:drop-shadow(0 25px 15px #0009);transform:translateY(-15px) rotate(-15deg);animation:foodrotate 9s ease-in-out infinite}.orbit-text{position:absolute;border:1px dashed #e8b65c55;border-radius:50%;width:390px;height:390px;transform:rotateX(65deg) rotateZ(10deg);animation:orbit 30s linear infinite}.experience-copy h2{font-size:clamp(30px,4vw,48px);line-height:1.5;margin:12px 0 20px}.experience-copy p{color:var(--muted);font-size:14px;line-height:2.2}.feature-list{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px}.feature{border-right:2px solid var(--gold);padding-right:14px}.feature strong{display:block;font-size:14px}.feature span{font-size:11px;color:var(--muted)}
-.reservation{background:radial-gradient(ellipse at 20% 50%,#5a3b171c,transparent 50%),#090908}.reserve-wrap{display:grid;grid-template-columns:.8fr 1.2fr;border:1px solid var(--line);background:linear-gradient(120deg,#15120d,#0e0d0a);box-shadow:0 30px 80px #0006}.reserve-aside{padding:45px;background:linear-gradient(145deg,#251b0c,#100e09);border-left:1px solid var(--line)}.reserve-aside h3{font-size:27px;margin:10px 0}.reserve-aside p{color:var(--muted);font-size:13px;line-height:2}.hours{margin-top:35px;padding-top:25px;border-top:1px solid var(--line)}.hours div{display:flex;justify-content:space-between;margin:12px 0;font-size:12px;color:#c9c0b1}.hours b{color:var(--gold);font-weight:500}.reserve-form{padding:45px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:flex;flex-direction:column;gap:9px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#c8c0b3}.field input,.field select,.field textarea{width:100%;background:#090908;border:1px solid #ffffff1c;border-radius:3px;padding:13px 14px;color:white;outline:none;transition:border .2s}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}.field select option{background:#111}.form-message{grid-column:1/-1;color:var(--gold);font-size:12px;min-height:20px}.reserve-form .btn{grid-column:1/-1}
-.testimonial{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#b8833220,transparent 58%),linear-gradient(180deg,#100f0c,#090908);text-align:center;padding:100px 8vw 85px}.testimonial:before{content:"R";position:absolute;z-index:-1;top:5%;left:5%;font-family:Georgia,serif;font-size:clamp(180px,30vw,390px);font-weight:700;line-height:1;color:#e8b65c08;pointer-events:none}.review-heading{margin:0 auto 35px}.review-kicker{display:inline-block;color:var(--gold);font-size:10px;letter-spacing:3px;border:1px solid var(--line);padding:9px 14px;border-radius:30px}.review-heading h2{font-size:clamp(27px,4vw,43px);line-height:1.4;margin:20px 0 8px;font-weight:800}.review-heading h2 span{color:var(--gold)}.review-heading p{color:var(--muted);font-size:13px;margin:0}.review-card{position:relative;max-width:760px;margin:0 auto;padding:clamp(25px,5vw,48px);text-align:right;border:1px solid #e8b65c35;border-radius:20px;background:linear-gradient(135deg,#ffffff0a,#ffffff02);box-shadow:0 25px 80px #0006,inset 0 1px #ffffff0b;backdrop-filter:blur(16px)}.review-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;border-radius:20px 0 0 20px;background:linear-gradient(transparent,var(--gold),transparent)}.review-card-top{display:flex;align-items:center;justify-content:space-between}.review-stars{color:var(--gold);font-size:16px;letter-spacing:5px}.review-mark{font-family:Georgia,serif;color:var(--gold);font-size:66px;line-height:.8;opacity:.8}.review-card blockquote{font-size:clamp(18px,2.4vw,26px);line-height:2;margin:12px 0 25px;font-weight:500;color:var(--text)}.review-divider{height:1px;background:linear-gradient(90deg,transparent,#e8b65c45,transparent);margin-bottom:22px}.review-author{display:flex;align-items:center;gap:12px}.review-avatar{width:43px;height:43px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:linear-gradient(145deg,#352817,#17130d);color:var(--gold);font-family:Georgia,serif;font-size:20px}.review-author strong,.review-author span{display:block}.review-author strong{font-size:12px}.review-author div:nth-child(2) span{color:var(--muted);font-size:10px;margin-top:4px}.review-verified{margin-right:auto!important;color:var(--gold)!important;border:1px solid var(--line);border-radius:20px;padding:7px 10px;font-size:10px!important}.review-bottom-line{display:flex;align-items:center;justify-content:center;gap:15px;margin-top:32px;color:#817766;font-size:9px;letter-spacing:2px}.review-bottom-line span{width:35px;height:1px;background:var(--line)}body.dark-mode .testimonial{background:radial-gradient(ellipse at 50% 0%,#b8833220,transparent 58%),linear-gradient(180deg,#080807,#050505)}body.dark-mode .review-card{background:linear-gradient(135deg,#ffffff08,#ffffff01)}@media(max-width:600px){.testimonial{padding:75px 6vw 65px}.review-card{border-radius:15px}.review-verified{display:none!important}.review-card blockquote{line-height:1.9}}
-footer{padding:55px 8vw 25px;background:#070706;border-top:1px solid var(--line)}.footer-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:35px}.footer-brand{max-width:320px}.footer-brand p{color:var(--muted);font-size:12px;line-height:2}.footer-links{display:flex;gap:55px;flex-wrap:wrap}.footer-links h4{font-size:13px;color:var(--gold)}.footer-links a{display:block;color:var(--muted);font-size:12px;margin:12px 0}.footer-bottom{border-top:1px solid #ffffff12;padding-top:20px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#777166;font-size:10px}
-.toast{position:fixed;bottom:25px;right:25px;z-index:60;background:#17150f;border:1px solid var(--line);padding:15px 20px;box-shadow:0 12px 35px #0008;transform:translateY(120px);opacity:0;transition:.35s;font-size:12px}.toast.show{transform:translateY(0);opacity:1}.cart-drawer{position:fixed;z-index:50;top:0;right:0;height:100vh;width:min(420px,100%);background:#0d0c09;border-left:1px solid var(--line);padding:28px;transform:translateX(105%);transition:.4s;box-shadow:20px 0 70px #0009;overflow:auto}.cart-drawer.open{transform:translateX(0)}.drawer-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px}.drawer-head h3{margin:0}.close-btn{border:1px solid var(--line);background:transparent;color:white;width:35px;height:35px;border-radius:50%}.cart-items{padding:20px 0}.cart-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff10}.cart-row .emoji{font-size:32px}.cart-row .info{flex:1}.cart-row strong{font-size:13px;display:block}.cart-row small{color:var(--gold)}.qty{display:flex;align-items:center;gap:8px}.qty button{width:24px;height:24px;border:1px solid var(--line);background:transparent;color:var(--gold);border-radius:50%}.cart-total{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;margin-bottom:20px}.cart-total strong{color:var(--gold)}.overlay{position:fixed;inset:0;background:#0009;z-index:45;opacity:0;pointer-events:none;transition:.3s}.overlay.show{opacity:1;pointer-events:auto}.empty-cart{text-align:center;color:var(--muted);padding:50px 0;font-size:13px}.reveal{opacity:0;transform:translateY(35px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.reveal.visible{opacity:1;transform:translateY(0)}.delay1{transition-delay:.1s}.delay2{transition-delay:.2s}.delay3{transition-delay:.3s}
-@keyframes float{0%,100%{transform:translateY(0) rotateY(-5deg)}50%{transform:translateY(-18px) rotateY(5deg)}}@keyframes halo{to{transform:rotate(360deg)}}@keyframes orbit{to{transform:rotateX(68deg) rotateZ(335deg)}}@keyframes piece{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -20px;rotate:10deg}}@keyframes platefloat{0%,100%{transform:rotateX(60deg) rotateZ(-20deg) translateY(0)}50%{transform:rotateX(60deg) rotateZ(-12deg) translateY(-12px)}}@keyframes foodrotate{0%,100%{transform:translateY(-15px) rotate(-15deg)}50%{transform:translateY(-28px) rotate(5deg)}}@keyframes scrollline{0%,100%{opacity:.3;transform:scaleY(.5);transform-origin:top}50%{opacity:1;transform:scaleY(1)}}@keyframes shimmer{0%{background-position:0%}100%{background-position:200%}}
-@media(max-width:950px){header{padding:0 5vw}.nav{gap:15px}.hero{padding-inline:6vw;grid-template-columns:1fr 1fr}.food-grid{grid-template-columns:repeat(2,1fr)}.reserve-wrap{grid-template-columns:1fr}.reserve-aside{border-left:0;border-bottom:1px solid var(--line)}.experience{gap:4vw}.experience-art{height:360px}.plate{width:240px;height:240px}.orbit-text{width:310px;height:310px}}
-@media(max-width:700px){header{height:70px}.nav{display:none;position:absolute;top:70px;right:0;left:0;background:#0b0a08f5;padding:22px 7vw;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.nav.open{display:flex}.menu-toggle{display:inline-grid;place-items:center}.header-actions .btn{padding:10px 12px;font-size:11px}.brand-mark{width:36px;height:36px}.hero{grid-template-columns:1fr;padding:115px 7vw 60px;min-height:auto}.hero-copy{order:1}.stage{order:0;height:370px;min-height:0;margin-bottom:15px}.hero-copy p{font-size:13px}.hero-meta{margin-top:35px}.scroll-note{display:none}.food-visual{width:330px;max-width:100%}.burger{width:68%}.section-head{display:block}.section-head p{margin-top:15px}.food-grid{grid-template-columns:1fr 1fr;gap:10px}.food-card-top{height:145px}.food-emoji{font-size:72px}.food-card-body{padding:13px}.food-card-body h3{font-size:14px}.food-card-body p{font-size:10px;min-height:58px}.price{font-size:13px}.add-btn{width:32px;height:32px}.experience{grid-template-columns:1fr;padding-top:75px;padding-bottom:75px}.experience-art{height:300px;order:2}.experience-copy{order:1}.plate{width:220px;height:220px}.plate-food{font-size:100px}.orbit-text{width:280px;height:280px}.feature-list{gap:15px}.reserve-form{padding:25px;grid-template-columns:1fr}.field.full{grid-column:auto}.reserve-form .btn,.form-message{grid-column:auto}.reserve-aside{padding:28px}.footer-links{gap:25px}.footer-bottom{display:block;line-height:2.2}section{padding:75px 7vw}}
-@media(max-width:390px){.food-grid{grid-template-columns:1fr}.food-card-top{height:180px}.food-card-body p{min-height:0}.header-actions .btn{display:none}.hero-buttons .btn{padding:12px 15px}.stage{height:310px}.hero-meta{gap:15px}.meta strong{font-size:18px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+/* NAVBAR */
+nav{
+  height:82px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;
+  background:#ffffffed;
+  position:sticky;top:0;z-index:10;
+  backdrop-filter:blur(15px);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between}
+.logo{
+  font-family:Arial,sans-serif;
+  font-size:29px;font-weight:900;
+  letter-spacing:-1.8px;
+  direction:ltr;
+}
+.logo span{color:var(--purple)}
+.nav-links{display:flex;gap:29px;align-items:center;font-size:13px;color:#666}
+.nav-links a:hover{color:var(--purple)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.lang{
+  border:1px solid var(--border);background:white;
+  padding:9px 13px;border-radius:9px;font-size:12px
+}
+.login{
+  background:#171717;color:white;border:0;
+  border-radius:9px;padding:11px 19px;font-size:12px
+}
 
-/* Real food photography replaces decorative emoji and CSS-drawn food */
-.hero-photo-wrap{position:relative;width:78%;aspect-ratio:1/1;border-radius:48% 52% 45% 55%;overflow:hidden;transform:rotate(-7deg) translateZ(30px);box-shadow:0 35px 90px #000b,0 0 65px #e8b65c25;border:1px solid #e8b65c66;animation:photoFloat 6s ease-in-out infinite}
-.hero-photo-wrap:after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#ffdf8c1a,transparent 45%,#05040366);pointer-events:none}
-.hero-food-photo{width:100%;height:100%;display:block;object-fit:cover;transform:scale(1.08);filter:saturate(1.12) contrast(1.06)}
-.floating-photo{position:absolute;object-fit:cover;border-radius:50%;border:2px solid #e8b65c88;box-shadow:0 18px 38px #000b;z-index:6}
-.tomato-photo{width:22%;aspect-ratio:1;top:12%;right:4%;animation:piece 5s ease-in-out infinite}
-.greens-photo{width:20%;aspect-ratio:1;bottom:15%;left:5%;animation:piece 6s ease-in-out infinite reverse}
-.plate-food{width:190px;height:190px;object-fit:cover;border-radius:50%;position:absolute;filter:drop-shadow(0 25px 15px #0009);transform:translateY(-15px) rotate(-15deg);animation:foodrotate 9s ease-in-out infinite;border:5px solid #c6b58f;box-shadow:0 0 0 8px #211d15}
-.food-card-top{isolation:isolate}
-.food-photo{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.2,1);filter:saturate(1.08) contrast(1.03)}
-.food-card-top:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,#080706bb,transparent 65%)}
-.food-card:hover .food-photo{transform:scale(1.09)}
-.food-badge{z-index:2}
-.food-card-top:before{z-index:2;pointer-events:none}
-@keyframes photoFloat{0%,100%{transform:rotate(-7deg) translateY(0) translateZ(30px)}50%{transform:rotate(-3deg) translateY(-13px) translateZ(30px)}}
+/* HERO */
+.hero{
+  padding:83px 0 65px;
+  background:
+  radial-gradient(ellipse at 50% 0%,#f0edff 0%,transparent 58%);
+  text-align:center;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid #e9e4ff;
+  background:#faf9ff;color:#7158df;
+  padding:8px 14px;border-radius:30px;
+  font-size:11px;font-weight:700;
+}
+.dot{width:7px;height:7px;background:#8065ed;border-radius:50%}
+.hero h1{
+  font-size:clamp(36px,6vw,67px);
+  line-height:1.35;font-weight:900;
+  letter-spacing:-2px;margin:23px auto 12px;
+}
+.hero h1 span{color:var(--purple)}
+.hero p{font-size:14px;color:#777;line-height:2.3}
+.search{
+  max-width:620px;margin:33px auto 0;
+  display:flex;align-items:center;
+  background:#fff;border:1px solid #e9e9e9;
+  box-shadow:0 12px 40px #2222220b;
+  border-radius:14px;padding:7px;
+}
+.search input{
+  border:0;outline:0;flex:1;min-width:0;
+  padding:13px;font-size:13px;background:transparent;
+}
+.search button{
+  border:0;background:var(--purple);color:white;
+  border-radius:10px;padding:13px 23px;font-size:12px;
+}
+.hero-meta{display:flex;justify-content:center;gap:25px;margin-top:27px;color:#888;font-size:11px}
 
+/* STATS */
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border:1px solid var(--border);border-radius:16px;
+  margin:0 auto 75px;max-width:850px;
+  padding:25px 10px;
+}
+.stat{text-align:center;border-left:1px solid var(--border)}
+.stat:last-child{border:0}
+.stat strong{display:block;font-size:24px;font-weight:900}
+.stat small{font-size:11px;color:#888}
 
-/* Modern interaction polish */
-.btn,.filter,.icon-btn,.add-btn,.close-btn{position:relative;overflow:hidden}
-.btn:after{content:"";position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(100deg,transparent,#ffffff55,transparent);transition:transform .65s}
-.btn:hover:after{transform:translateX(120%)}
-.nav a{position:relative;padding:9px 0}
-.nav a:after{content:"";position:absolute;bottom:0;right:0;width:0;height:1px;background:var(--gold);transition:width .3s}
-.nav a:hover:after{width:100%}
-.filter{backdrop-filter:blur(10px);background:linear-gradient(145deg,#ffffff08,#ffffff02);box-shadow:inset 0 1px #ffffff08}
-.filter.active{box-shadow:0 5px 20px #e8b65c30}
-.food-card{border-radius:14px;background:linear-gradient(145deg,#191712cc,#0a0908);box-shadow:0 12px 35px #0003}
-.food-card:hover{box-shadow:0 22px 50px #0008,0 0 0 1px #e8b65c20}
-.food-card-top{height:225px}
-.food-card-body{padding:22px}
-.add-btn{border-radius:12px;background:#e8b65c0b;font-size:23px}
-.add-btn:hover{transform:translateY(-2px) rotate(0deg);box-shadow:0 6px 18px #e8b65c30}
-.field input,.field select,.field textarea{border-radius:8px;transition:background .2s,border .2s,box-shadow .2s}
-.field input:focus,.field select:focus,.field textarea:focus{background:#13110c;box-shadow:0 0 0 3px #e8b65c17}
-.reserve-wrap{border-radius:16px;overflow:hidden}
-.reserve-aside{background:radial-gradient(ellipse at top right,#e8b65c16,transparent 55%),linear-gradient(145deg,#21190c,#100e09)}
-.cart-drawer{border-radius:0 18px 18px 0}
-.toast{border-radius:10px}
-.hero-photo-wrap{border-radius:32% 68% 55% 45%;box-shadow:0 35px 90px #000b,0 0 0 8px #e8b65c08,0 0 65px #e8b65c25}
-.hero-food-photo{object-position:center}
-@media(max-width:700px){.food-card-top{height:160px}.food-card-body{padding:13px}}
+/* SECTIONS */
+section{margin-bottom:75px}
+.section-head{
+  display:flex;justify-content:space-between;
+  align-items:center;margin-bottom:23px;
+}
+.section-head h2{font-size:21px;font-weight:900}
+.section-head p{color:#999;font-size:11px;margin-top:5px}
+.view-all{font-size:12px;color:var(--purple);font-weight:700}
 
+/* CREATOR CARDS */
+.creators{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:17px;
+}
+.creator{
+  border:1px solid var(--border);border-radius:16px;
+  overflow:hidden;background:white;transition:.25s;
+}
+.creator:hover{
+  transform:translateY(-5px);
+  box-shadow:0 15px 35px #0000000a;
+  border-color:#dcd4ff;
+}
+.cover{
+  height:105px;background:linear-gradient(120deg,#e8e3ff,#f4f1ff);
+  position:relative;
+}
+.cover.c2{background:linear-gradient(120deg,#ffe9e9,#fff3ef)}
+.cover.c3{background:linear-gradient(120deg,#dff5f1,#effcf9)}
+.cover.c4{background:linear-gradient(120deg,#fff0dc,#fff9ee)}
+.avatar{
+  width:75px;height:75px;border-radius:50%;
+  border:4px solid white;position:absolute;
+  bottom:-36px;right:18px;
+  object-fit:cover;background:#eee;
+}
+.verified{
+  background:#7158ed;color:white;border:2px solid white;
+  position:absolute;bottom:-34px;right:73px;
+  width:20px;height:20px;border-radius:50%;
+  display:grid;place-items:center;font-size:11px;
+}
+.card-body{padding:44px 17px 17px}
+.name{font-size:14px;font-weight:800}
+.username{color:#999;font-size:10px;direction:ltr;text-align:right;margin-top:3px}
+.bio{font-size:11px;color:#777;margin-top:12px;line-height:2}
+.card-bottom{
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid #f1f1f1;margin-top:15px;padding-top:14px;
+}
+.followers strong{font-size:15px;display:block}
+.followers small{font-size:9px;color:#999}
+.follow-btn{
+  background:#171717;color:white;border:0;
+  padding:9px 14px;border-radius:8px;font-size:10px;
+}
+.follow-btn.active{background:#f0edff;color:#7158ed}
 
-/* Modern rounded, pill-shaped controls and right-side cart drawer */
-.btn{border-radius:999px;padding:13px 25px;letter-spacing:-.2px}
-.btn-outline{border-radius:999px}
-.icon-btn{border-radius:50%;backdrop-filter:blur(10px);transition:background .25s,border-color .25s,transform .25s}
-.icon-btn:hover{background:#e8b65c18;border-color:#e8b65c88;transform:translateY(-2px)}
-.filter{border-radius:999px;padding:10px 19px}
-.food-card{border-radius:18px;overflow:hidden}
-.food-card-top{border-radius:17px 17px 0 0}
-.add-btn{border-radius:14px;width:42px;height:42px;background:linear-gradient(145deg,#201a0e,#100e09);font-size:24px}
-.add-btn:hover{border-radius:50%}
-.reserve-wrap{border-radius:24px;overflow:hidden}
-.field input,.field select,.field textarea{border-radius:13px}
-.reserve-form .btn{border-radius:999px}
-.cart-drawer{border-radius:24px 0 0 24px;box-shadow:-20px 0 70px #0009}
-.cart-row{border-radius:12px;padding:13px 10px}
-.qty button{border-radius:50%}
-.toast{border-radius:16px}
-.stage-label{border-radius:14px}
-.food-badge{border-radius:999px}
-.brand-mark{border-radius:15px}
-@media(max-width:700px){.cart-drawer{border-radius:20px 0 0 20px}.btn{padding:12px 19px}.filter{padding:9px 15px}}
+/* RANKING */
+.ranking{
+  border:1px solid var(--border);
+  border-radius:16px;overflow:hidden;
+}
+.rank-row{
+  display:grid;grid-template-columns:55px 1fr 130px 100px;
+  align-items:center;padding:17px 22px;
+  border-bottom:1px solid #f1f1f1;gap:12px;
+}
+.rank-row:last-child{border:0}
+.rank-number{font-size:16px;font-weight:900;color:#aaa}
+.rank-row:first-child .rank-number{color:#e0a52c}
+.rank-person{display:flex;align-items:center;gap:12px}
+.rank-person img{width:43px;height:43px;border-radius:50%;object-fit:cover}
+.rank-person strong{font-size:12px;display:block}
+.rank-person small{font-size:10px;color:#999}
+.rank-count strong{font-size:13px;display:block}
+.rank-count small{font-size:10px;color:#999}
+.rank-growth{font-size:11px;color:#15996a;direction:ltr;text-align:center}
 
+/* CATEGORIES */
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.category{
+  border:1px solid var(--border);border-radius:13px;
+  padding:22px;background:#fff;transition:.2s;
+}
+.category:hover{background:#faf9ff;border-color:#dcd4ff}
+.category strong{font-size:14px}
+.category p{font-size:10px;color:#999;margin-top:7px}
 
-img{color:transparent}
-.food-card-top{background:radial-gradient(ellipse at center,#392815,#12100c 72%)}
-.food-photo,.hero-food-photo{background:linear-gradient(135deg,#21180d,#47331c 50%,#100e0a)}
-.image-failed{visibility:hidden}
+/* FOOTER */
+footer{
+  background:#fafafa;border-top:1px solid var(--border);
+  padding:43px 0 25px;
+}
+.footer-top{display:flex;justify-content:space-between;gap:25px}
+.footer-top p{font-size:11px;color:#888;margin-top:12px;line-height:2}
+.footer-links{display:flex;gap:23px;font-size:11px;color:#777}
+.copyright{text-align:center;border-top:1px solid #eee;padding-top:20px;margin-top:35px;font-size:10px;color:#aaa}
 
-
-/* High-visibility category selector */
-.category-showcase{position:relative;display:grid;grid-template-columns:minmax(190px,.72fr) 2fr;align-items:center;gap:28px;margin:0 0 38px;padding:26px 28px;border:1px solid #e8b65c45;border-radius:24px;background:radial-gradient(ellipse at 85% 0%,#e8b65c16,transparent 45%),linear-gradient(135deg,#1b1710ee,#0c0b09f5);box-shadow:0 18px 55px #0006,inset 0 1px #fff1;overflow:hidden}
-.category-showcase:before{content:"";position:absolute;width:180px;height:180px;left:-65px;top:-90px;border:1px solid #e8b65c25;border-radius:50%;box-shadow:0 0 0 18px #e8b65c07,0 0 0 38px #e8b65c05;pointer-events:none}
-.category-heading{position:relative;z-index:1}.category-kicker{font-size:9px;letter-spacing:3px;color:var(--gold);font-weight:800}.category-heading h3{font-size:clamp(22px,2.2vw,31px);margin:9px 0 5px;letter-spacing:-.7px}.category-heading h3 span{color:var(--gold)}.category-heading p{margin:0;color:var(--muted);font-size:12px}
-.category-showcase .filters{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
-.category-showcase .filter{min-height:62px;display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:11px 15px;border:1px solid #ffffff19;border-radius:15px;background:linear-gradient(135deg,#ffffff0b,#ffffff02);color:#e6ddcf;font-size:13px;font-weight:700;text-align:right;transition:transform .25s,border-color .25s,background .25s,box-shadow .25s}
-.category-showcase .filter:hover{transform:translateY(-3px);border-color:#e8b65c99;background:#e8b65c12;box-shadow:0 9px 24px #0005}.category-showcase .filter.active{color:#1a1308;border-color:var(--gold);background:linear-gradient(135deg,#ffe7a6,#d69a3b);box-shadow:0 7px 24px #e8b65c35}
-/* آیکون‌های اختصاصی هر کتگوری؛ تماماً CSS، بدون عکس یا ایموجی */
-.filter-symbol{position:relative;display:inline-block;flex:0 0 42px;width:42px;height:42px;border:0;border-radius:50%;background:transparent;color:transparent;font-size:0;letter-spacing:0;filter:drop-shadow(0 4px 0 #777) drop-shadow(0 0 8px #ffffff22);transition:transform .3s ease,filter .3s ease}
-.filter-symbol:before,.filter-symbol:after{content:"";position:absolute;box-sizing:border-box}
-/* همه غذاها: بشقاب سفید با گنبد */
-.filter[data-filter="all"] .filter-symbol:before{inset:9px 3px 6px;border:3px solid #fff;border-top:0;border-radius:0 0 50% 50%;background:linear-gradient(#fff,#d9d9d9)}
-.filter[data-filter="all"] .filter-symbol:after{left:8px;right:8px;top:5px;height:17px;border:3px solid #fff;border-bottom:0;border-radius:24px 24px 0 0}
-/* برگر: نان گرد و لایه‌های همبرگر */
-.filter[data-filter="burger"] .filter-symbol:before{left:5px;right:5px;top:7px;height:15px;border:3px solid #fff;border-bottom:0;border-radius:24px 24px 5px 5px;background:linear-gradient(180deg,#fff,#ddd)}
-.filter[data-filter="burger"] .filter-symbol:after{left:5px;right:5px;top:22px;height:14px;border-top:4px solid #fff;border-bottom:4px solid #fff;border-radius:4px;background:linear-gradient(#d6d6d6 0 45%,#fff 45% 65%,#bbb 65%)}
-/* پیتزا: پیتزای کامل و گرد، نه یک برش */
-.filter[data-filter="pizza"] .filter-symbol:before{inset:3px;border:4px solid #fff;border-radius:50%;background:radial-gradient(circle at 30% 29%,#aaa 0 2px,transparent 2.8px),radial-gradient(circle at 68% 32%,#aaa 0 2.5px,transparent 3px),radial-gradient(circle at 39% 67%,#aaa 0 2.5px,transparent 3px),radial-gradient(circle at 72% 68%,#aaa 0 2px,transparent 2.8px),linear-gradient(145deg,#fff,#d9d9d9)}
-.filter[data-filter="pizza"] .filter-symbol:after{inset:7px;border:1px solid #b8b8b8;border-radius:50%}
-/* غذای اصلی: بشقاب مشخص با چنگال و چاقو در دو طرف */
-.filter[data-filter="main"] .filter-symbol:before{left:7px;right:7px;top:12px;height:25px;border:3px solid #fff;border-radius:50%;background:radial-gradient(ellipse at center,#eee 0 38%,#bcbcbc 41% 47%,#fff 50% 62%,#c9c9c9 66%);box-shadow:0 3px 0 #888}
-.filter[data-filter="main"] .filter-symbol:after{left:1px;top:5px;width:6px;height:31px;border-left:2px solid #fff;border-right:2px solid #fff;background:linear-gradient(90deg,transparent 0 25%,#fff 25% 75%,transparent 75%);border-radius:2px;box-shadow:33px 0 0 -1px #fff;clip-path:polygon(0 0,25% 0,25% 24%,0 24%,0 0,50% 0,50% 24%,25% 24%,25% 0,75% 0,75% 24%,50% 24%,50% 0,100% 0,100% 100%,0 100%)}
-/* نوشیدنی: لیوان بلند با نوشیدنی داخل آن و نی کاملاً واضح */
-.filter[data-filter="drink"] .filter-symbol:before{left:8px;right:8px;top:12px;bottom:3px;border:3px solid #fff;border-top:0;border-radius:3px 3px 9px 9px;background:linear-gradient(90deg,#aaa 0%,#fff 30%,#dedede 65%,#aaa 100%);clip-path:polygon(0 0,100% 0,82% 100%,18% 100%);box-shadow:inset 0 12px 0 #fff}
-.filter[data-filter="drink"] .filter-symbol:after{left:24px;top:0;width:4px;height:23px;border-radius:4px;background:#fff;transform:rotate(15deg);box-shadow:-9px 17px 0 -1px #fff}
-/* دسر: کاپ‌کیک با خامه و پایه چین‌دار */
-.filter[data-filter="dessert"] .filter-symbol:before{left:9px;right:9px;top:19px;height:18px;border:3px solid #fff;border-top:0;border-radius:2px 2px 7px 7px;background:repeating-linear-gradient(90deg,#bbb 0 4px,#fff 4px 7px);clip-path:polygon(0 0,100% 0,86% 100%,14% 100%)}
-.filter[data-filter="dessert"] .filter-symbol:after{left:7px;top:5px;width:28px;height:20px;border:3px solid #fff;border-radius:60% 60% 45% 45%;background:radial-gradient(circle at 50% 12%,#aaa 0 3px,transparent 3.5px),linear-gradient(145deg,#fff,#ccc);box-shadow:0 2px 0 #888}
-.category-showcase .filter:hover .filter-symbol{transform:translateY(-4px) rotate(-7deg) scale(1.1);filter:drop-shadow(0 6px 0 #777) drop-shadow(0 0 12px #ffffff55)}
-.category-showcase .filter.active .filter-symbol{filter:drop-shadow(0 3px 0 #8c6729) drop-shadow(0 0 7px #fff8)}
-@media(max-width:520px){.filter-symbol{flex-basis:32px;width:32px;height:32px}}
-@media(max-width:850px){.category-showcase{grid-template-columns:1fr;gap:20px;padding:23px}.category-showcase .filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:520px){.category-showcase{padding:18px 14px;border-radius:18px}.category-showcase .filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.category-showcase .filter{min-height:55px;padding:9px 10px;gap:9px;font-size:12px}.filter-symbol{flex-basis:30px;width:30px;height:30px;border-radius:9px}}
-
-/* Per-dish atmosphere: selecting a dish changes the page accent and ambient background */
-body{--dish-accent:#e51e2a;--dish-glow:rgba(229,30,42,.08);transition:background-color .35s,color .35s} body[data-dish]{background-color:#f5f5f5}
-body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 15%,var(--dish-glow),transparent 60%);transition:background .4s}
-body[data-dish="burger"]{--dish-accent:#b66b22;--dish-glow:rgba(190,105,26,.15)}
-body[data-dish="pizza"]{--dish-accent:#d94a2d;--dish-glow:rgba(217,74,45,.13)}
-body[data-dish="main"]{--dish-accent:#7b4b2a;--dish-glow:rgba(123,75,42,.14)}
-body[data-dish="drink"]{--dish-accent:#18a99b;--dish-glow:rgba(24,169,155,.14)}
-body[data-dish="dessert"]{--dish-accent:#9b4f83;--dish-glow:rgba(155,79,131,.14)}
-body[data-dish] .section-tag,body[data-dish] .eyebrow,body[data-dish] .gold-text,body[data-dish] .meta strong,body[data-dish] .price{color:var(--dish-accent)}
-body[data-dish] .filter.active,body[data-dish] .filter:hover{border-color:var(--dish-accent);color:var(--dish-accent);background:rgba(255,255,255,.96)}
-body[data-dish] .add-btn{border-color:var(--dish-accent);color:var(--dish-accent)}
-.food-card{cursor:pointer}.food-card.selected{outline:2px solid var(--dish-accent);outline-offset:2px;box-shadow:0 8px 28px var(--dish-glow)}
-.food-photo{opacity:0;transition:opacity .35s,transform .65s}.food-photo.loaded{opacity:1}.food-card-top.image-loading{background:linear-gradient(110deg,#eee 8%,#f8f8f8 18%,#eee 33%);background-size:200% 100%;animation:imgShimmer 1.25s linear infinite}
-@keyframes imgShimmer{to{background-position-x:-200%}}
-
-
-</style>
-<style>
-/* Royal catalog layout inspired by the reference screenshot */
-:root{--bg:#f5f5f5;--panel:#fff;--gold:#e51e2a;--gold2:#ff5960;--text:#242424;--muted:#858585;--line:#e8e8e8;--glass:rgba(255,255,255,.94)}
-body{background:#f5f5f5;color:#242424}body:before{display:none}.cursor-glow{display:none}.progress{background:#e51e2a;box-shadow:none}
-header,header.scrolled{height:84px;background:#fff;border-bottom:1px solid #e6e6e6;backdrop-filter:none;padding:0 5vw;color:#242424;box-shadow:0 2px 7px #00000008}
-.brand{color:#e51e2a}.brand-mark{border:0;border-radius:0;box-shadow:none;color:#e51e2a;font-size:29px}.brand small{color:#777}.nav{color:#444}.nav a:hover{color:#e51e2a}.icon-btn{color:#222;background:#fff;border-color:#e8e8e8}.cart-count{background:#e51e2a;color:white}.btn{background:#e51e2a;color:#fff;box-shadow:none;border-radius:24px}.btn:hover{box-shadow:0 6px 18px #e51e2a2b}.btn-outline{color:#e51e2a;border-color:#e51e2a;background:#fff}
-.hero{padding-top:145px;background:#f5f5f5;color:#222}.hero:after{background:linear-gradient(0deg,#f5f5f5,transparent 20%)}.hero-grid{opacity:.035}.hero-copy p{color:#777}.eyebrow,.gold-text,.meta strong{color:#e51e2a;text-shadow:none}.hero-meta{border-color:#ddd}.meta span{color:#777}.stage-halo,.orbit,.scroll-note{opacity:.25}.stage-label{background:#fff;border-color:#ddd;color:#777}.stage-label strong{color:#e51e2a}
-section{padding:70px 6vw}.menu-section{background:#f5f5f5}.section-head h2{color:#252525}.section-head p{color:#777}.section-tag{color:#e51e2a}.filters{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:9px;padding:3px 2px 12px;margin-bottom:18px;scrollbar-width:thin;scrollbar-color:#ccc transparent}.filter{flex:0 0 auto;min-width:95px;min-height:76px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;background:#fff;color:#333;border:1px solid #e6e6e6;border-radius:13px;padding:10px 14px;box-shadow:none}.filter.active,.filter:hover{background:#fff0f0;color:#e51e2a;border-color:#e51e2a}.category-showcase .filters{display:flex;flex-wrap:nowrap;overflow-x:auto}.category-showcase .filter{min-height:76px;flex-direction:column;justify-content:center;align-items:center;border-radius:13px;background:#fff;color:#333;border-color:#e6e6e6}.category-showcase .filter.active{background:#fff0f0;color:#e51e2a;border-color:#e51e2a;box-shadow:none}.filter-symbol{filter:none}.food-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.food-card,.food-card:hover{background:#fff;border:0;border-radius:16px;box-shadow:0 2px 8px #00000008;transform:none}.food-card-top{height:235px;background:#eee; border-radius:0;}.food-card-top:before{display:none}.food-card-top:after{background:linear-gradient(0deg,#00000008,transparent 65%)}.food-photo{filter:none}.food-card:hover .food-photo{transform:scale(1.04)}.food-emoji{filter:none}.food-badge{background:#fff;color:#e51e2a;border:1px solid #eee}.food-card-body{padding:18px 16px 20px}.food-card-body h3{color:#333;font-size:15px}.food-card-body p{color:#888;min-height:38px}.food-card-foot{border-color:#eee}.price{color:#444}.price small{color:#777}.add-btn{border-color:#e51e2a;color:#e51e2a}.add-btn:hover{background:#e51e2a;color:#fff}
-.experience{background:#fff}.experience-copy p{color:#777}.feature{border-color:#e51e2a}.feature span{color:#777}.plate{box-shadow:0 25px 35px #0002}.reservation,.reservation-section{background:#f5f5f5}.reserve-form{background:#fff;border-color:#eee}.reserve-aside{background:#fff}.footer{background:#fff;color:#444}.footer p,.footer a,.footer-bottom{color:#777}
-.cart-drawer{background:#fff;color:#222}.cart-row{border-color:#eee}.cart-drawer .close-btn{color:#222}.empty-cart{color:#888}.toast{background:#222;color:#fff}
-@media(max-width:1000px){.food-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:1fr 1fr;padding-left:5vw;padding-right:5vw}}
-@media(max-width:700px){header,header.scrolled{height:70px;padding:0 4vw}.hero{grid-template-columns:1fr;padding-top:100px}.food-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.food-card-top{height:155px}.food-card-body{padding:12px}.food-card-body h3{font-size:13px}.food-card-body p{min-height:0;font-size:11px}.section-head{margin-bottom:22px}section{padding:55px 4vw}.filters{gap:8px}.filter{min-width:88px;min-height:72px}}
-@media(max-width:390px){.food-grid{grid-template-columns:1fr 1fr}.food-card-top{height:135px}.food-card-body{padding:10px}.food-card-body h3{font-size:12px}}
-
-</style>
-
-
-<style id="royal-functional-theme-fix">
-body.dark-mode,body.dark-mode .hero,body.dark-mode .menu-section,body.dark-mode section,body.dark-mode .reservation,body.dark-mode .reservation-section{background:#151515!important;color:#f4f4f4!important}
-body.dark-mode header,body.dark-mode header.scrolled,body.dark-mode .food-card,body.dark-mode .filter,body.dark-mode .category-showcase .filter,body.dark-mode .experience,body.dark-mode .reserve-form,body.dark-mode .reserve-aside,body.dark-mode .stage-label,body.dark-mode .cart-drawer,body.dark-mode footer,body.dark-mode .footer{background:#202020!important;color:#f4f4f4!important;border-color:#393939!important}
-body.dark-mode .hero:after{background:linear-gradient(0deg,#151515,transparent 24%)!important}body.dark-mode .section-head h2,body.dark-mode .food-card-body h3,body.dark-mode .food-card-body p,body.dark-mode .price,body.dark-mode .nav,body.dark-mode .nav a,body.dark-mode .brand,body.dark-mode .icon-btn,body.dark-mode .cart-drawer,body.dark-mode .cart-drawer *{color:#f4f4f4!important}
-body.dark-mode .food-card-top{background:#292929!important}body.dark-mode .food-badge{background:#252525!important;color:#ff5960!important;border-color:#444!important}body.dark-mode .filter.active,body.dark-mode .category-showcase .filter.active{background:#40191b!important;color:#ff777c!important}body.dark-mode .icon-btn{background:#252525!important;border-color:#444!important}body.dark-mode .btn{background:#e51e2a!important;color:#fff!important}body.dark-mode .food-card-foot,body.dark-mode .cart-row{border-color:#444!important}body.dark-mode input,body.dark-mode select,body.dark-mode textarea{background:#252525!important;color:#fff!important;border-color:#444!important}
-html[dir="ltr"] body{font-family:Arial, sans-serif}html[dir="ltr"] .brand small{letter-spacing:1px}
-
-body.english-mode{font-family:Arial,Helvetica,sans-serif}body.english-mode .nav,body.english-mode .hero,body.english-mode .section-head,body.english-mode .food-card,body.english-mode .reservation,body.english-mode .reserve-form,body.english-mode footer{text-align:inherit}
-</style>
-
-
-<style id="royal-cart-button-polish">
-.header-actions .cart-icon-btn{width:48px;height:48px;min-width:48px;display:inline-flex;align-items:center;justify-content:center;position:relative;border:1px solid #f0d5d7;border-radius:15px;background:#fff5f5;color:#e51e2a;box-shadow:0 4px 14px #e51e2a12;transition:transform .2s ease,background .2s ease,box-shadow .2s ease;overflow:visible}
-.header-actions .cart-icon-btn:hover{transform:translateY(-2px);background:#ffe9eb;box-shadow:0 7px 20px #e51e2a20}
-.cart-svg{width:23px;height:23px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.header-actions .cart-icon-btn .cart-count{top:-6px;right:-6px;left:auto;min-width:20px;height:20px;padding:0 5px;border:2px solid #fff;border-radius:999px;background:#e51e2a;color:#fff;font-size:10px;font-weight:800;line-height:1;box-shadow:0 2px 6px #0002}
-body.dark-mode .header-actions .cart-icon-btn{background:#292929!important;color:#ff656c!important;border-color:#444!important;box-shadow:none}
-body.dark-mode .header-actions .cart-icon-btn .cart-count{border-color:#202020}
-@media(max-width:700px){.header-actions .cart-icon-btn{width:42px;height:42px;min-width:42px;border-radius:13px}.cart-svg{width:21px;height:21px}}
-
-/* ROYAL brand watermark on every site image */
-.royal-image-watermark-wrap{position:relative!important;display:inline-block;line-height:0;max-width:100%;vertical-align:middle;isolation:isolate}
-.royal-image-watermark-wrap>img{display:block;max-width:100%}
-.royal-image-watermark{position:absolute;right:9px;bottom:9px;z-index:8;pointer-events:none;line-height:1.4;font-family:Tahoma,Arial,sans-serif;font-weight:800;font-size:clamp(10px,1.15vw,14px);letter-spacing:0;color:#fff;padding:7px 10px;border:1px solid rgba(255,255,255,.62);border-radius:7px;background:rgba(20,20,20,.78);text-shadow:0 1px 4px #000;box-shadow:0 2px 8px rgba(0,0,0,.25);white-space:nowrap}
-.royal-image-watermark-wrap .royal-image-watermark{opacity:.92}
-</style>
-<style id="royal-image-reliability">.food-card-top{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 35%,rgba(190,145,63,.16),transparent 62%),#171717}.food-photo,.hero-food-photo,.plate-food,.floating-photo{object-fit:cover}.food-photo{width:100%;height:100%;display:block;transition:opacity .25s ease}.image-failed{pointer-events:none}.royal-image-placeholder{background:radial-gradient(circle at 50% 35%,rgba(191,151,76,.18),transparent 60%),#171717!important}.image-fallback-label{font-family:inherit;letter-spacing:.02em}.royal-image-watermark-wrap{overflow:hidden}.royal-image-watermark-wrap img{object-fit:cover}.royal-image-placeholder:after{content:'این سایت برای نمونه هست';position:absolute;z-index:4;left:50%;bottom:10px;transform:translateX(-50%);padding:7px 11px;border-radius:7px;background:rgba(20,20,20,.82);border:1px solid rgba(255,255,255,.45);color:#fff;font:800 12px/1.5 Tahoma,sans-serif;white-space:nowrap;pointer-events:none}</style>
-<style id="royal-3d-burger-and-sample-label">
-/* Reliable, image-free 3D signature burger: renders even without internet */
-.burger-3d-scene{position:relative;width:min(100%,520px);aspect-ratio:1;display:grid;place-items:center;perspective:1100px;z-index:3}
-.burger-3d-scene:before{content:"";position:absolute;width:67%;height:13%;bottom:15%;border-radius:50%;background:#ff9d22;filter:blur(36px);opacity:.35}
-.burger-3d{position:relative;width:78%;height:66%;transform-style:preserve-3d;transform:rotateX(-8deg) rotateZ(-7deg);animation:royalBurgerFloat 5s ease-in-out infinite;filter:drop-shadow(0 30px 20px #0009)}
-.burger-bun-top{position:absolute;left:7%;top:5%;width:86%;height:32%;z-index:6;border-radius:55% 55% 23% 23% / 85% 85% 24% 24%;background:radial-gradient(ellipse at 28% 16%,#ffe5a2 0,#eeb85d 26%,#c7782b 62%,#74340f 100%);box-shadow:inset 0 9px 12px #fff2b866,inset 0 -12px 12px #67280d99,0 10px 0 #7b3813,0 17px 15px #0007;transform:translateZ(28px)}
-.burger-sesame{position:absolute;inset:18% 13%;background:radial-gradient(ellipse,#fff0b8 0 45%,transparent 52%) 0 0/31px 17px,radial-gradient(ellipse,#fff4cc 0 45%,transparent 52%) 12px 9px/37px 22px;transform:rotate(-9deg);opacity:.95}
-.burger-lettuce{position:absolute;left:3%;top:35%;width:94%;height:11%;z-index:5;background:linear-gradient(90deg,#2c671c,#a1d348 35%,#4f8e20 68%,#2b5918);clip-path:polygon(0 28%,7% 0,14% 46%,22% 5%,32% 35%,42% 0,54% 42%,66% 2%,77% 40%,89% 0,100% 30%,96% 100%,83% 62%,72% 100%,59% 70%,46% 100%,31% 67%,18% 100%,7% 70%);filter:drop-shadow(0 5px 2px #0008);transform:translateZ(19px)}
-.burger-tomato{position:absolute;left:11%;top:39%;width:78%;height:9%;z-index:4;border-radius:50%;background:linear-gradient(#ff8970,#c92f1e 60%,#7c160f);box-shadow:inset 0 4px 5px #ffc1a066,0 5px 0 #771a0f;transform:translateZ(13px)}
-.burger-cheese{position:absolute;left:8%;top:45%;width:84%;height:11%;z-index:4;background:linear-gradient(90deg,#e99a16,#ffe16c 45%,#f6b52e 75%,#c8750e);clip-path:polygon(0 0,100% 0,94% 100%,80% 75%,67% 100%,51% 75%,35% 100%,18% 77%,4% 100%);filter:drop-shadow(0 5px 3px #672c08);transform:translateZ(18px)}
-.burger-patty{position:absolute;left:6%;top:51%;width:88%;height:16%;z-index:3;border-radius:25px;background:repeating-linear-gradient(168deg,#32140b 0 7px,#71351d 8px 11px,#492014 12px 18px);box-shadow:inset 0 8px 7px #b86a3b,0 8px 0 #261008,0 16px 14px #0008;transform:translateZ(9px)}
-.burger-onion{position:absolute;left:13%;top:63%;width:74%;height:7%;z-index:2;border-radius:50%;background:linear-gradient(#e8c6dc,#fff0f7 45%,#a87999);box-shadow:0 5px 0 #74506a;transform:translateZ(6px)}
-.burger-bun-bottom{position:absolute;left:11%;top:67%;width:78%;height:20%;z-index:1;border-radius:14px 14px 45px 45px;background:linear-gradient(90deg,#934216,#f3b75b 38%,#cf7b2d 70%,#7c3512);box-shadow:inset 0 8px 8px #ffdc8b77,0 12px 13px #0009}
-@keyframes royalBurgerFloat{0%,100%{transform:translateY(0) rotateX(-8deg) rotateZ(-7deg)}50%{transform:translateY(-16px) rotateX(-4deg) rotateZ(-4deg)}}
-/* Label only the product cards as a sample site */
-.food-card-top:before{display:block!important;content:"این سایت نمونه هست";position:absolute;z-index:4;left:9px;bottom:9px;right:auto;top:auto;width:auto;height:auto;padding:6px 10px;border:1px solid #ffffff75;border-radius:7px;background:#151515c9;color:#fff;font:800 11px/1.5 Tahoma,Arial,sans-serif;box-shadow:0 3px 12px #0003;pointer-events:none}
-.food-card-top .food-badge{z-index:5}
-.royal-image-watermark-wrap{display:contents!important}
-@media(max-width:700px){.burger-3d-scene{width:min(100%,360px)}.burger-3d{width:82%;height:65%}.food-card-top:before{font-size:9px;padding:5px 7px}}
+@media(max-width:850px){
+ .creators{grid-template-columns:repeat(2,1fr)}
+ .nav-links{display:none}
+ .categories{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:520px){
+ nav{height:68px}
+ .logo{font-size:24px}
+ .hero{padding:58px 0 45px}
+ .hero-meta{gap:12px}
+ .stats{margin-bottom:50px}
+ .stat strong{font-size:19px}
+ .creators{gap:10px}
+ .card-body{padding:42px 11px 13px}
+ .rank-row{grid-template-columns:25px 1fr 90px;padding:14px 10px;gap:7px}
+ .rank-growth{display:none}
+ .rank-person img{width:36px;height:36px}
+ .footer-top{flex-direction:column}
+ .footer-links{flex-wrap:wrap}
+ .section-head h2{font-size:17px}
+}
 </style>
 </head>
 <body>
-<div class="progress" id="progress"></div><div class="cursor-glow" id="cursorGlow"></div>
-<header id="header">
- <a class="brand" href="#home"><span class="brand-mark">♨</span><span>رُیال<small>RESTAURANT • GRILL</small></span></a>
- <nav class="nav" id="nav"><a href="#home">خانه</a><a href="#menu">منوی غذا</a><a href="#experience">داستان ما</a><a href="#reservation">رزرو میز</a><a href="#contact">تماس</a></nav>
- <div class="header-actions"><button class="icon-btn utility-btn" id="themeToggle" type="button" aria-label="تغییر حالت روشن و تاریک" title="حالت تاریک">☾</button><button class="icon-btn utility-btn" id="languageToggle" type="button" aria-label="Switch language" title="English">EN</button><button class="icon-btn cart-icon-btn" id="cartOpen" type="button" aria-label="سبد خرید" title="سبد خرید"><svg class="cart-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8.5h14l1 12H4l1-12Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="cart-count" id="cartCount">0</span></button><a class="btn" href="#reservation">رزرو میز ↗</a><button class="icon-btn menu-toggle" id="menuToggle" aria-label="باز کردن منو">☰</button></div>
-</header>
-<main>
-<section class="hero" id="home">
- <div class="hero-grid"></div>
- <div class="hero-copy">
-  <div class="eyebrow">تجربه‌ای فراتر از طعم</div>
-  <h1>هر لقمه،<br><span class="gold-text">یک داستان تازه.</span></h1>
-  <p>به دنیایی وارد شو که عطر آتش، مواد اولیه تازه و هنر آشپزی در کنار هم تجربه‌ای فراموش‌نشدنی می‌سازند.</p>
-  <div class="hero-buttons"><a class="btn" href="#menu">کشف منوی ویژه <span>↙</span></a><a class="btn btn-outline" href="#experience">داستان رُیال</a></div>
-  <div class="hero-meta"><div class="meta"><strong>۹۸٪</strong><span>رضایت مهمان‌ها</span></div><div class="meta"><strong>۲۵+</strong><span>غذای اختصاصی</span></div><div class="meta"><strong>۴.۹</strong><span>امتیاز مشتریان</span></div></div>
+
+<nav>
+ <div class="container nav-inner">
+  <a class="logo" href="#">TIK<span>FA.</span></a>
+  <div class="nav-links">
+   <a href="#">خانه</a>
+   <a href="#creators">تیک‌تاکرها</a>
+   <a href="#ranking">رتبه‌بندی</a>
+   <a href="#categories">دسته‌بندی‌ها</a>
+  </div>
+  <div class="nav-actions">
+   <button class="lang" onclick="toggleLang()">EN / FA</button>
+   <button class="login">ورود / ثبت‌نام</button>
+  </div>
  </div>
- <div class="stage" id="stage">
-  <div class="stage-halo"></div><div class="orbit"></div><div class="orbit two"></div>
-  <div class="food-visual" id="foodVisual">
-   <div class="burger-3d-scene" role="img" aria-label="برگر سه‌بعدی ویژه رُیال">
-    <div class="burger-3d">
-     <div class="burger-bun-top"><span class="burger-sesame"></span></div>
-     <div class="burger-lettuce"></div><div class="burger-tomato"></div>
-     <div class="burger-cheese"></div><div class="burger-patty"></div>
-     <div class="burger-onion"></div><div class="burger-bun-bottom"></div>
+</nav>
+
+<header class="hero">
+ <div class="container">
+  <div class="eyebrow"><span class="dot"></span> دانشنامه جامع تیک‌تاک فارسی</div>
+  <h1>دنیای تیک‌تاکرهای<br><span>فارسی را کشف کن.</span></h1>
+  <p>بیوگرافی، تصاویر، دستاوردها و رتبه‌بندی چهره‌های محبوب<br>تیک‌تاک فارسی، همه در یک جا.</p>
+
+  <div class="search">
+   <input id="searchInput" placeholder="نام یا آیدی تیک‌تاکر را جستجو کن..." oninput="searchCreators()">
+   <button onclick="searchCreators()">جستجو</button>
+  </div>
+  <div class="hero-meta">
+   <span>✦ بیوگرافی کامل</span>
+   <span>✦ رتبه‌بندی زنده</span>
+   <span>✦ پروفایل اختصاصی</span>
+  </div>
+ </div>
+</header>
+
+<main class="container">
+
+ <div class="stats">
+  <div class="stat"><strong>۱,۲۴۰+</strong><small>تیک‌تاکر ثبت‌شده</small></div>
+  <div class="stat"><strong>۸۵K+</strong><small>کاربر سایت</small></div>
+  <div class="stat"><strong>۲۴۰K+</strong><small>فالو در سایت</small></div>
+ </div>
+
+ <section id="creators">
+  <div class="section-head">
+   <div><h2>چهره‌های محبوب</h2><p>تیک‌تاکرهایی که باید بشناسی</p></div>
+   <a class="view-all" href="#ranking">مشاهده همه ←</a>
+  </div>
+
+  <div class="creators" id="creatorGrid">
+
+   <article class="creator" data-name="جواد thejavad">
+    <div class="cover">
+     <img class="avatar" src="https://i.pravatar.cc/150?img=12">
+     <span class="verified">✓</span>
     </div>
+    <div class="card-body">
+     <div class="name">جواد</div>
+     <div class="username">@thejavad</div>
+     <p class="bio">تولیدکننده محتوا | گیمینگ و سرگرمی</p>
+     <div class="card-bottom">
+      <div class="followers"><strong class="count">15,240</strong><small>فالوور سایت</small></div>
+      <button class="follow-btn" onclick="follow(this)">+ فالو</button>
+     </div>
+    </div>
+   </article>
+
+   <article class="creator" data-name="سارا sarat">
+    <div class="cover c2">
+     <img class="avatar" src="https://i.pravatar.cc/150?img=47">
+    </div>
+    <div class="card-body">
+     <div class="name">سارا</div>
+     <div class="username">@sara.creator</div>
+     <p class="bio">لایف‌استایل | زیبایی و سرگرمی</p>
+     <div class="card-bottom">
+      <div class="followers"><strong class="count">12,800</strong><small>فالوور سایت</small></div>
+      <button class="follow-btn" onclick="follow(this)">+ فالو</button>
+     </div>
+    </div>
+   </article>
+
+   <article class="creator" data-name="آرین arian">
+    <div class="cover c3">
+     <img class="avatar" src="https://i.pravatar.cc/150?img=11">
+    </div>
+    <div class="card-body">
+     <div class="name">آرین</div>
+     <div class="username">@arian.official</div>
+     <p class="bio">سرگرمی | ویدیوهای وایرال</p>
+     <div class="card-bottom">
+      <div class="followers"><strong class="count">9,540</strong><small>فالوور سایت</small></div>
+      <button class="follow-btn" onclick="follow(this)">+ فالو</button>
+     </div>
+    </div>
+   </article>
+
+   <article class="creator" data-name="مینا mina">
+    <div class="cover c4">
+     <img class="avatar" src="https://i.pravatar.cc/150?img=44">
+    </div>
+    <div class="card-body">
+     <div class="name">مینا</div>
+     <div class="username">@mina.official</div>
+     <p class="bio">موسیقی | ولاگ و سبک زندگی</p>
+     <div class="card-bottom">
+      <div class="followers"><strong class="count">7,320</strong><small>فالوور سایت</small></div>
+      <button class="follow-btn" onclick="follow(this)">+ فالو</button>
+     </div>
+    </div>
+   </article>
+
+  </div>
+ </section>
+
+ <section id="ranking">
+  <div class="section-head">
+   <div><h2>رتبه‌بندی محبوب‌ترین‌ها</h2><p>بر اساس تعداد دنبال‌کننده در TIKFA</p></div>
+   <a href="#" class="view-all">جدول کامل ←</a>
+  </div>
+  <div class="ranking">
+   <div class="rank-row">
+    <div class="rank-number">01</div>
+    <div class="rank-person"><img src="https://i.pravatar.cc/100?img=12"><div><strong>جواد</strong><small>@thejavad</small></div></div>
+    <div class="rank-count"><strong>15,240</strong><small>دنبال‌کننده</small></div>
+    <div class="rank-growth">↑ 12.8%</div>
+   </div>
+   <div class="rank-row">
+    <div class="rank-number">02</div>
+    <div class="rank-person"><img src="https://i.pravatar.cc/100?img=47"><div><strong>سارا</strong><small>@sara.creator</small></div></div>
+    <div class="rank-count"><strong>12,800</strong><small>دنبال‌کننده</small></div>
+    <div class="rank-growth">↑ 8.4%</div>
+   </div>
+   <div class="rank-row">
+    <div class="rank-number">03</div>
+    <div class="rank-person"><img src="https://i.pravatar.cc/100?img=11"><div><strong>آرین</strong><small>@arian.official</small></div></div>
+    <div class="rank-count"><strong>9,540</strong><small>دنبال‌کننده</small></div>
+    <div class="rank-growth">↑ 6.2%</div>
+   </div>
+   <div class="rank-row">
+    <div class="rank-number">04</div>
+    <div class="rank-person"><img src="https://i.pravatar.cc/100?img=44"><div><strong>مینا</strong><small>@mina.official</small></div></div>
+    <div class="rank-count"><strong>7,320</strong><small>دنبال‌کننده</small></div>
+    <div class="rank-growth">↑ 4.1%</div>
    </div>
   </div>
-  <div class="stage-label"><strong>ROYAL SIGNATURE</strong>برگر ویژه سرآشپز</div>
- </div>
- <div class="scroll-note">اسکرول کن <span>↓</span></div>
-</section>
-<section class="menu-section" id="menu">
- <div class="section-head reveal"><div><div class="section-tag">از آشپزخانه با عشق</div><h2>منوی <span class="gold-text">امضای رُیال</span></h2></div></div>
- <div class="category-showcase reveal"><div class="category-heading"><span class="category-kicker">EXPLORE THE MENU</span><h3>چی <span>هوس کردی؟</span></h3><p>دسته‌بندی موردعلاقه‌ات رو انتخاب کن</p></div><div class="filters" id="filters"><button class="filter active" data-filter="all"><span class="filter-symbol" aria-hidden="true"></span><span>همه غذاها</span></button><button class="filter" data-filter="burger"><span class="filter-symbol" aria-hidden="true"></span><span>برگرها</span></button><button class="filter" data-filter="pizza"><span class="filter-symbol" aria-hidden="true"></span><span>پیتزا</span></button><button class="filter" data-filter="main"><span class="filter-symbol" aria-hidden="true"></span><span>غذای اصلی</span></button><button class="filter" data-filter="drink"><span class="filter-symbol" aria-hidden="true"></span><span>نوشیدنی</span></button><button class="filter" data-filter="dessert"><span class="filter-symbol" aria-hidden="true"></span><span>دسر</span></button></div></div>
- <div class="food-grid" id="foodGrid"></div>
-</section>
-<section class="experience" id="experience">
- <div class="experience-art reveal"><div class="orbit-text"></div><div class="plate"></div><img class="plate-food" src="https://images.pexels.com/photos/769289/pexels-photo-769289.jpeg?auto=compress&cs=tinysrgb&w=700" alt="استیک گریل‌شده"></div>
- <div class="experience-copy reveal delay1"><div class="section-tag">هنر، آتش، طعم</div><h2>غذا فقط غذا نیست؛<br><span class="gold-text">یک تجربه‌ است.</span></h2><p>در رُیال، آشپزی از انتخاب مواد اولیه تازه شروع می‌شود و با ترکیب خلاقانه طعم‌ها ادامه پیدا می‌کند. هر روز با یک هدف پشت اجاق می‌ایستیم: ساختن لحظه‌ای که دلت بخواهد دوباره تجربه‌اش کنی.</p><div class="feature-list"><div class="feature"><strong>مواد اولیه تازه</strong><span>انتخاب روزانه و باکیفیت</span></div><div class="feature"><strong>آشپزی حرفه‌ای</strong><span>توجه به جزئیات هر بشقاب</span></div><div class="feature"><strong>فضای متفاوت</strong><span>مناسب قرارهای خاص</span></div><div class="feature"><strong>طعم اختصاصی</strong><span>دستورهای ویژه سرآشپز</span></div></div></div>
-</section>
-<section class="reservation" id="reservation">
- <div class="section-head reveal"><div><div class="section-tag">میز شما آماده است</div><h2>لحظه‌ات را <span class="gold-text">رزرو کن.</span></h2></div><p>برای یک شام دونفره، دورهمی دوستانه یا جشن خاص، جای شما را نگه می‌داریم.</p></div>
- <div class="reserve-wrap reveal">
-  <aside class="reserve-aside"><div class="section-tag">ROYAL HOSPITALITY</div><h3>منتظر دیدارت هستیم.</h3><p>فرم را پر کن تا درخواست رزروت ثبت شود. این نسخه نمایشی است و برای ارسال رزرو واقعی باید به سرور یا سرویس رزرو متصل شود.</p><div class="hours"><div><span>شنبه تا پنجشنبه</span><b>۱۲:۰۰ تا ۲۳:۳۰</b></div><div><span>جمعه و تعطیلات</span><b>۱۳:۰۰ تا ۰۰:۰۰</b></div><div><span>تلفن رستوران</span><b dir="ltr">۰۲۱-۱۲۳۴۵۶۷۸</b></div></div></aside>
-  <form class="reserve-form" id="reserveForm">
-   <div class="field"><label for="guestName">نام و نام خانوادگی</label><input id="guestName" name="name" placeholder="نام شما" required></div>
-   <div class="field"><label for="guestPhone">شماره تماس</label><input id="guestPhone" name="phone" inputmode="tel" placeholder="09xxxxxxxxx" required pattern="09[0-9]{9}"></div>
-   <div class="field"><label for="reserveDate">تاریخ رزرو</label><input id="reserveDate" name="date" type="date" required></div>
-   <div class="field"><label for="reserveTime">ساعت حضور</label><select id="reserveTime" name="time" required><option value="">انتخاب ساعت</option><option>۱۲:۰۰</option><option>۱۳:۳۰</option><option>۱۵:۰۰</option><option>۱۷:۰۰</option><option>۱۸:۳۰</option><option>۲۰:۰۰</option><option>۲۱:۳۰</option><option>۲۳:۰۰</option></select></div>
-   <div class="field"><label for="guestCount">تعداد مهمان</label><select id="guestCount" name="guests"><option>۱ نفر</option><option selected>۲ نفر</option><option>۳ نفر</option><option>۴ نفر</option><option>۵ نفر</option><option>۶ نفر یا بیشتر</option></select></div>
-   <div class="field"><label for="occasion">مناسبت (اختیاری)</label><select id="occasion" name="occasion"><option>بدون مناسبت</option><option>تولد</option><option>سالگرد</option><option>قرار کاری</option><option>دورهمی خانوادگی</option></select></div>
-   <div class="field full"><label for="notes">توضیحات بیشتر</label><textarea id="notes" name="notes" rows="2" placeholder="درخواست خاصی دارید؟"></textarea></div>
-   <div class="form-message" id="formMessage" aria-live="polite"></div><button class="btn" type="submit">ثبت درخواست رزرو ↗</button>
-  </form>
- </div>
-</section>
-<section class="testimonial royal-review-section"><div class="review-heading"><span class="review-kicker">ROYAL · MOMENTS THAT MATTER</span><h2>طعم‌هایی که <span>به‌یاد می‌مانند</span></h2><p>روایت کوتاهی از تجربه‌ی مهمانان رُیال</p></div><article class="review-card reveal"><div class="review-card-top"><div class="review-stars" aria-label="۵ از ۵ ستاره">★★★★★</div><span class="review-mark">“</span></div><blockquote>بعضی طعم‌ها فقط خوشمزه نیستند؛ تبدیل به خاطره می‌شوند. رُیال برای همان لحظه‌ها ساخته شده.</blockquote><div class="review-divider"></div><div class="review-author"><div class="review-avatar">R</div><div><strong>مهمان رُیال</strong><span>تجربه‌ای دلنشین از رُیال</span></div><span class="review-verified">تجربه مهمان</span></div></article><div class="review-bottom-line"><span></span><small>GOOD FOOD. GREAT MEMORIES.</small><span></span></div></section>
+ </section>
+
+ <section id="categories">
+  <div class="section-head">
+   <div><h2>دسته‌بندی محتوا</h2><p>تیک‌تاکرها را بر اساس سبک فعالیت پیدا کن</p></div>
+  </div>
+  <div class="categories">
+   <a href="#" class="category"><strong>🎮 گیمینگ</strong><p>تولیدکنندگان محتوای بازی</p></a>
+   <a href="#" class="category"><strong>🎭 سرگرمی</strong><p>طنز، چالش و سرگرمی</p></a>
+   <a href="#" class="category"><strong>🎵 موسیقی</strong><p>خوانندگان و موزیسین‌ها</p></a>
+   <a href="#" class="category"><strong>✨ لایف‌استایل</strong><p>روزمرگی و سبک زندگی</p></a>
+  </div>
+ </section>
+
 </main>
-<footer id="contact"><div class="footer-top"><div class="footer-brand"><a class="brand" href="#home"><span class="brand-mark">♨</span><span>رُیال<small>RESTAURANT • GRILL</small></span></a><p>طعم‌های اصیل، نگاه مدرن و میزبانی گرم؛ برای لحظه‌هایی که ارزش به‌یادماندن دارند.</p></div><div class="footer-links"><div><h4>دسترسی سریع</h4><a href="#menu">منوی غذا</a><a href="#experience">داستان ما</a><a href="#reservation">رزرو میز</a></div><div><h4>ارتباط با ما</h4><a href="tel:02112345678">۰۲۱-۱۲۳۴۵۶۷۸</a><a href="mailto:hello@royal.example">hello@royal.example</a><a href="#contact">تهران، خیابان نمونه</a></div><div><h4>ساعات کاری</h4><a>شنبه تا پنجشنبه: ۱۲ تا ۲۳:۳۰</a><a>جمعه: ۱۳ تا ۰۰:۰۰</a></div></div></div><div class="footer-bottom"><span>© ۲۰۲۶ رُیال رستوران — تمامی حقوق محفوظ است.</span><span>ساخته‌شده برای عاشقان طعم و طراحی.</span></div></footer>
-<div class="overlay" id="overlay"></div><aside class="cart-drawer" id="cartDrawer" aria-label="سبد خرید"><div class="drawer-head"><h3>سبد سفارش شما</h3><button class="close-btn" id="cartClose">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-total"><span>مجموع سفارش</span><strong id="cartTotal">۰ تومان</strong></div><button class="btn" id="checkoutBtn" style="width:100%">ادامه سفارش</button><p style="font-size:10px;color:var(--muted);line-height:2">پرداخت آنلاین در این نسخه فعال نیست. برای سفارش واقعی باید درگاه پرداخت و بک‌اند متصل شود.</p></aside><div class="toast" id="toast"></div>
+
+<footer>
+ <div class="container">
+  <div class="footer-top">
+   <div>
+    <a class="logo" href="#">TIK<span>FA.</span></a>
+    <p>مرجع شناخت و معرفی تیک‌تاکرهای فارسی‌زبان.<br>دنیای سازندگان محتوا، در یک دانشنامه.</p>
+   </div>
+   <div class="footer-links">
+    <a href="#">درباره ما</a>
+    <a href="#">تماس با ما</a>
+    <a href="#">قوانین</a>
+    <a href="#">حریم خصوصی</a>
+   </div>
+  </div>
+  <div class="copyright">© 2026 TIKFA. All rights reserved.</div>
+ </div>
+</footer>
+
 <script>
-
-// Robust image loading: try independent CDN sources, then show a designed fallback.
-const imageAlternates={
- burger:[
-  'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80',
-  'https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=850'
- ],
- pizza:[
-  'https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=900&q=80',
-  'https://images.pexels.com/photos/2144122/pexels-photo-2144122.jpeg?auto=compress&cs=tinysrgb&w=850',
-  'https://irancook.com/wp-content/uploads/2017/12/alfredo-pizza-4.jpg'
- ],
- main:[
-  'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=80',
-  'https://images.pexels.com/photos/769289/pexels-photo-769289.jpeg?auto=compress&cs=tinysrgb&w=850'
- ],
- pasta:[
-  'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=80',
-  'https://irancook.com/wp-content/uploads/2016/02/vegetablelasagna.jpg'
- ],
- drink:[
-  'https://images.unsplash.com/photo-1513558161293-cdaf765edfd7?auto=format&fit=crop&w=900&q=80',
-  'https://images.pexels.com/photos/2109099/pexels-photo-2109099.jpeg?auto=compress&cs=tinysrgb&w=850'
- ],
- dessert:[
-  'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80',
-  'https://images.pexels.com/photos/291528/pexels-photo-291528.jpeg?auto=compress&cs=tinysrgb&w=850'
- ]
-};
-function royalImageKind(img){
- const known=img.dataset.kind||[...img.classList].find(c=>imageAlternates[c]);
- if(known&&imageAlternates[known])return known;
- const alt=(img.alt||'').toLowerCase();
- if(/برگر|burger/.test(alt))return 'burger'; if(/پیتزا|pizza/.test(alt))return 'pizza';
- if(/پاستا|لازانیا|pasta/.test(alt))return 'pasta'; if(/کیک|شکلات|cake|dessert/.test(alt))return 'dessert';
- if(/لیمو|نوشیدنی|موهیتو|drink|tomato|سبزی|greens/.test(alt))return 'drink'; return 'main';
+function follow(btn){
+  const card=btn.closest('.creator');
+  const count=card.querySelector('.count');
+  let number=Number(count.innerText.replace(/,/g,''));
+  if(btn.classList.contains('active')){
+    number--;
+    btn.classList.remove('active');
+    btn.innerText='+ فالو';
+  }else{
+    number++;
+    btn.classList.add('active');
+    btn.innerText='✓ دنبال می‌کنی';
+  }
+  count.innerText=number.toLocaleString('en-US');
 }
-function royalImageFallback(img){
- img.classList.add('image-failed'); img.style.opacity='0';
- const box=img.closest('.food-card-top')||img.parentElement;
- if(!box||box.querySelector('.image-fallback-label'))return;
- box.classList.add('royal-image-placeholder');
- const label=document.createElement('span');label.className='image-fallback-label';
- label.textContent=royalEnglish?'ROYAL · Photo unavailable':'ROYAL · تصویر موقتاً در دسترس نیست';
- label.style.cssText='position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:var(--muted);font-size:13px;font-weight:700;background:radial-gradient(circle at 50% 35%,rgba(191,151,76,.18),transparent 60%),var(--card-bg,#171717);';
- box.appendChild(label);
+
+function searchCreators(){
+  const value=document.getElementById('searchInput').value.trim().toLowerCase();
+  document.querySelectorAll('.creator').forEach(card=>{
+    card.style.display=card.dataset.name.toLowerCase().includes(value)?'':'none';
+  });
 }
-document.addEventListener('load',e=>{const img=e.target;if(img instanceof HTMLImageElement){img.classList.add('loaded');img.classList.remove('image-failed');img.closest('.food-card-top')?.classList.remove('image-loading');const box=img.closest('.food-card-top')||img.parentElement;box?.querySelector('.image-fallback-label')?.remove();box?.classList.remove('royal-image-placeholder')}},true);
-document.addEventListener('error',e=>{
- const img=e.target;if(!(img instanceof HTMLImageElement))return;
- const kind=royalImageKind(img),list=imageAlternates[kind]||[],next=Number(img.dataset.royalRetry||0);
- if(next<list.length){img.dataset.royalRetry=String(next+1);const candidate=list[next];if(candidate!==img.src){img.src=candidate;return;}}
- royalImageFallback(img);
-},true);
 
-const foods=[
-{id:1,name:"برگر رویال",cat:"burger",emoji:"",photo:"https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=850",price:385000,tag:"پرفروش",desc:"گوشت گریل‌شده، پنیر چدار، سس اختصاصی و نان بریوش."},
-{id:2,name:"پیتزای ناپولیتن",cat:"pizza",emoji:"",photo:"https://irancook.com/wp-content/uploads/2017/12/alfredo-pizza-4.jpg",price:420000,tag:"پیشنهاد سرآشپز",desc:"خمیر دست‌ساز، پنیر کش‌دار، گوجه تازه و ریحان."},
-{id:3,name:"استیک گریل",cat:"main",emoji:"",photo:"https://images.pexels.com/photos/769289/pexels-photo-769289.jpeg?auto=compress&cs=tinysrgb&w=850",price:790000,tag:"ویژه",desc:"استیک آبدار با سبزیجات فصلی و سس فلفل."},
-{id:4,name:"پاستا آلفردو",cat:"main",emoji:"",photo:"https://irancook.com/wp-content/uploads/2016/02/vegetablelasagna.jpg",price:365000,tag:"محبوب",desc:"پاستای تازه با سس خامه‌ای، قارچ و پارمزان."},
-{id:5,name:"لیموناد رویال",cat:"drink",emoji:"",photo:"https://images.pexels.com/photos/2109099/pexels-photo-2109099.jpeg?auto=compress&cs=tinysrgb&w=850",price:115000,tag:"خنک و تازه",desc:"لیموترش تازه، نعناع و یخ خردشده."},
-{id:6,name:"کیک شکلاتی",cat:"dessert",emoji:"",photo:"https://images.pexels.com/photos/291528/pexels-photo-291528.jpeg?auto=compress&cs=tinysrgb&w=850",price:165000,tag:"دسر ویژه",desc:"کیک شکلات تلخ با گاناش و توت تازه."},
-{id:7,name:"برگر دودی",cat:"burger",emoji:"",photo:"https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=850",price:425000,tag:"طعم دودی",desc:"گوشت گریل، پنیر دودی، پیاز کاراملی و سس باربیکیو."},
-{id:8,name:"پیتزای سبزیجات",cat:"pizza",emoji:"",photo:"https://irancook.com/wp-content/uploads/2017/12/alfredo-pizza-4.jpg",price:345000,tag:"گیاهی",desc:"قارچ، فلفل رنگی، زیتون، پنیر و ریحان تازه."},
-{id:9,name:"موهیتو نعنا",cat:"drink",emoji:"",photo:"https://images.pexels.com/photos/2109099/pexels-photo-2109099.jpeg?auto=compress&cs=tinysrgb&w=850",price:125000,tag:"محبوب",desc:"ترکیب لیمو، نعناع تازه و نوشیدنی گازدار."}
-];
-let royalEnglish=false;try{royalEnglish=localStorage.getItem('royal-language')==='en'}catch(e){}
-const USD_PER_TOMAN=1/270000;
-const money=n=>royalEnglish?('$'+(n*USD_PER_TOMAN).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})):new Intl.NumberFormat('fa-IR').format(n)+' تومان';
-const grid=document.getElementById('foodGrid');let cart={};
-const foodEnglish={1:{name:'Royal Classic Burger',desc:'Juicy grilled beef, melted cheese and our signature sauce.',tag:'Bestseller'},2:{name:'Margherita Pizza',desc:'Fresh tomato, mozzarella and fragrant basil.',tag:'Popular'},3:{name:'Grilled Steak',desc:'Juicy steak with seasonal vegetables and pepper sauce.',tag:'Special'},4:{name:'Alfredo Pasta',desc:'Fresh pasta with creamy sauce, mushrooms and parmesan.',tag:'Popular'},5:{name:'Royal Lemonade',desc:'Fresh lemon, mint and crushed ice.',tag:'Fresh'},6:{name:'Chocolate Cake',desc:'Dark chocolate cake with ganache and fresh berries.',tag:'Dessert'},7:{name:'Smoky Burger',desc:'Grilled beef, smoked cheese, caramelized onion and BBQ sauce.',tag:'Smoky'},8:{name:'Vegetable Pizza',desc:'Mushrooms, peppers, olives, cheese and fresh basil.',tag:'Vegetarian'},9:{name:'Mint Mojito',desc:'Lime, fresh mint and sparkling soda.',tag:'Popular'}};
-const catEnglish={all:'All dishes',burger:'Burgers',pizza:'Pizza','main':'Main course',drink:'Drinks',dessert:'Desserts'};
-function renderFoods(filter='all'){grid.innerHTML=foods.filter(f=>filter==='all'||f.cat===filter).map((f,i)=>{const kind=f.cat==='burger'?'burger':f.cat==='pizza'?'pizza':f.cat==='drink'?'drink':f.cat==='dessert'?'dessert':f.id===4?'pasta':'main';const en=foodEnglish[f.id]||{};return `<article class="food-card reveal visible" data-dish-card="${f.id}" data-cat="${f.cat}" style="transition-delay:${(i%4)*55}ms"><div class="food-card-top image-loading"><span class="food-badge">${royalEnglish?(en.tag||f.tag):f.tag}</span><img class="food-photo" data-kind="${f.cat==='main' && /پاستا|lasagna|pasta/i.test(f.name+' '+f.desc)?'pasta':f.cat}" src="${f.photo}" alt="${royalEnglish?en.name:f.name}" loading="eager" decoding="async" referrerpolicy="no-referrer"></div><div class="food-card-body"><h3>${royalEnglish?en.name:f.name}</h3><p>${royalEnglish?en.desc:f.desc}</p><div class="food-card-foot"><div class="price">${money(f.price)}</div><button class="add-btn" data-add="${f.id}" aria-label="${royalEnglish?'Add '+(en.name||f.name):'افزودن '+f.name}">+</button></div></div></article>`}).join('')}
-renderFoods();
-document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));renderFoods(b.dataset.filter)});
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
-grid.addEventListener('click',e=>{if(e.target.closest('[data-add]'))return;const card=e.target.closest('[data-dish-card]');if(!card)return;const food=foods.find(f=>f.id===Number(card.dataset.dishCard));if(!food)return;document.body.dataset.dish=food.cat;document.querySelectorAll('.food-card.selected').forEach(c=>c.classList.remove('selected'));card.classList.add('selected');const title=document.querySelector('.section-head h2');if(title)title.dataset.selectedFood=food.name;});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const id=Number(b.dataset.add);cart[id]=(cart[id]||0)+1;renderCart();openCart();toast('به سبد سفارش اضافه شد')});
-function renderCart(){const count=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById('cartCount').textContent=(royalEnglish?new Intl.NumberFormat('en-US').format(count):new Intl.NumberFormat('fa-IR').format(count));const items=Object.entries(cart).filter(([id,q])=>q>0);document.getElementById('cartItems').innerHTML=items.length?items.map(([id,q])=>{const f=foods.find(x=>x.id===+id);return `<div class="cart-row"><img src="${f.photo}" alt="" style="width:48px;height:48px;object-fit:cover;border-radius:6px"><div class="info"><strong>${royalEnglish?(foodEnglish[f.id]?.name||f.name):f.name}</strong><small>${money(f.price)}</small></div><div class="qty"><button data-qty="${id}" data-delta="-1">−</button><span>${royalEnglish?new Intl.NumberFormat('en-US').format(q):new Intl.NumberFormat('fa-IR').format(q)}</span><button data-qty="${id}" data-delta="1">+</button></div></div>`}).join(''):'<div class="empty-cart">سبد سفارش شما هنوز خالی است.<br>از منو یک طعم خوشمزه انتخاب کن.</div>';const total=items.reduce((s,[id,q])=>s+foods.find(f=>f.id===+id).price*q,0);document.getElementById('cartTotal').textContent=money(total)}
-document.getElementById('cartItems').addEventListener('click',e=>{const b=e.target.closest('[data-qty]');if(!b)return;const id=+b.dataset.qty;cart[id]=(cart[id]||0)+Number(b.dataset.delta);if(cart[id]<=0)delete cart[id];renderCart()});
-const drawer=document.getElementById('cartDrawer'),overlay=document.getElementById('overlay');function openCart(){drawer.classList.add('open');overlay.classList.add('show')}function closeCart(){drawer.classList.remove('open');overlay.classList.remove('show')}document.getElementById('cartOpen').onclick=openCart;document.getElementById('cartClose').onclick=closeCart;overlay.onclick=closeCart;document.getElementById('checkoutBtn').onclick=()=>toast(Object.keys(cart).length?'سبد آماده است؛ برای سفارش واقعی باید درگاه و سرور متصل شود.':'ابتدا از منو غذایی به سبد اضافه کن.');
-document.getElementById('reserveDate').min=new Date().toLocaleDateString('en-CA');
-document.getElementById('reserveForm').addEventListener('submit',e=>{e.preventDefault();const data=new FormData(e.currentTarget);document.getElementById('formMessage').textContent=royalEnglish?`Demo reservation request for ${data.get('name')} on ${data.get('date')} at ${data.get('time')} is ready. Connect a server to save it.`:`درخواست نمایشی رزرو برای ${data.get('name')} در تاریخ ${data.get('date')} ساعت ${data.get('time')} آماده شد. برای ثبت واقعی باید به سرور متصل شود.`;toast(royalEnglish?'Reservation form completed':'فرم رزرو تکمیل شد');});
-const header=document.getElementById('header'),progress=document.getElementById('progress');window.addEventListener('scroll',()=>{header.classList.toggle('scrolled',scrollY>25);const h=document.documentElement;progress.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'} ,{passive:true});
-const observer=new IntersectionObserver(entries=>entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visible');observer.unobserve(en.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-const nav=document.getElementById('nav');document.getElementById('menuToggle').onclick=()=>nav.classList.toggle('open');nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
-const stage=document.getElementById('stage'),visual=document.getElementById('foodVisual'),glow=document.getElementById('cursorGlow');window.addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';if(innerWidth>700&&stage){const r=stage.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;if(e.clientY>r.top&&e.clientY<r.bottom&&e.clientX>r.left&&e.clientX<r.right)visual.style.transform=`rotateY(${x*16}deg) rotateX(${-y*13}deg)`;else visual.style.transform=''}},{passive:true});
-
-// Persistent light/dark mode and Persian/English language toggle.
-const themeToggle=document.getElementById('themeToggle');
-const languageToggle=document.getElementById('languageToggle');
-try{if(localStorage.getItem('royal-theme')==='dark')document.body.classList.add('dark-mode')}catch(e){}
-function syncThemeButton(){if(themeToggle)themeToggle.textContent=document.body.classList.contains('dark-mode')?'☀':'☾'}syncThemeButton();
-themeToggle?.addEventListener('click',()=>{document.body.classList.toggle('dark-mode');try{localStorage.setItem('royal-theme',document.body.classList.contains('dark-mode')?'dark':'light')}catch(e){}syncThemeButton()});
-const enText={
-'خانه':'Home','منوی غذا':'Menu','داستان ما':'Our Story','رزرو میز':'Reserve','تماس':'Contact','رزرو میز ↗':'Book a Table ↗','تجربه‌ای فراتر از طعم':'Beyond Taste','هر لقمه،':'Every bite,','یک داستان تازه.':'a new story.','کشف منوی ویژه':'Explore Menu','داستان رُیال':'Royal Story','رضایت مهمان‌ها':'Guest Satisfaction','غذای اختصاصی':'Signature Dishes','از آشپزخانه با عشق':'Made with Love','منوی':'The','امضای رُیال':'Royal Menu','چی':'What are you','هوس کردی؟':'craving?','دسته‌بندی موردعلاقه‌ات رو انتخاب کن':'Choose your favorite category','همه غذاها':'All','برگرها':'Burgers','پیتزا':'Pizza','غذای اصلی':'Main Course','نوشیدنی':'Drinks','دسر':'Desserts','سبد سفارش شما':'Your Cart','مجموع سفارش':'Order Total','ادامه سفارش':'Continue','تجربه‌ای فراموش‌نشدنی می‌سازند.':'create an unforgettable experience.','در حال بارگذاری تصویر…':'Loading image…','به سبد سفارش اضافه شد':'Added to cart','سبد آماده است؛ برای سفارش واقعی باید درگاه و سرور متصل شود.':'Your cart is ready. A payment gateway and server are needed for real orders.','ابتدا از منو غذایی به سبد اضافه کن.':'Add an item from the menu first.','فرم رزرو تکمیل شد':'Reservation form completed','پرداخت آنلاین در این نسخه فعال نیست. برای سفارش واقعی باید درگاه پرداخت و بک‌اند متصل شود.':'Online payment is not enabled in this version. A payment gateway and backend are required.','نام':'Name','شماره تماس':'Phone number',
-'به دنیایی وارد شو که عطر آتش، مواد اولیه تازه و هنر آشپزی در کنار هم تجربه‌ای فراموش‌نشدنی می‌سازند.':'Enter a world where the aroma of fire, fresh ingredients, and culinary artistry create an unforgettable experience.',
-'اسکرول کن':'Scroll down','برگر ویژه سرآشپز':'Chef’s Signature Burger',
-'هنر، آتش، طعم':'Art, Fire, Flavor','غذا فقط غذا نیست؛':'Food is more than food;','یک تجربه‌ است.':'It’s an experience.','در رُیال، آشپزی از انتخاب مواد اولیه تازه شروع می‌شود و با ترکیب خلاقانه طعم‌ها ادامه پیدا می‌کند. هر روز با یک هدف پشت اجاق می‌ایستیم: ساختن لحظه‌ای که دلت بخواهد دوباره تجربه‌اش کنی.':'At Royal, cooking begins with fresh ingredients and continues with creative flavor combinations. Every day, our goal is to create a moment you’ll want to experience again.',
-'مواد اولیه تازه':'Fresh Ingredients','انتخاب روزانه و باکیفیت':'Daily, quality selection','آشپزی حرفه‌ای':'Professional Cooking','توجه به جزئیات هر بشقاب':'Care in every detail','فضای متفاوت':'A Unique Atmosphere','مناسب قرارهای خاص':'Perfect for special occasions','طعم اختصاصی':'Signature Flavors','دستورهای ویژه سرآشپز':'Chef’s special recipes',
-'میز شما آماده است':'Your Table Awaits','لحظه‌ات را':'Make your moment','رزرو کن.':'Reserve it.','برای یک شام دونفره، دورهمی دوستانه یا جشن خاص، جای شما را نگه می‌داریم.':'Reserve your place for a dinner for two, a gathering with friends, or a special celebration.',
-'منتظر دیدارت هستیم.':'We look forward to welcoming you.','فرم را پر کن تا درخواست رزروت ثبت شود. این نسخه نمایشی است و برای ارسال رزرو واقعی باید به سرور یا سرویس رزرو متصل شود.':'Fill out the form to prepare your reservation request. This is a demo; real reservations require a connected server or booking service.',
-'شنبه تا پنجشنبه':'Saturday–Thursday','جمعه و تعطیلات':'Friday & Holidays','تلفن رستوران':'Restaurant Phone','نام و نام خانوادگی':'Full Name','نام شما':'Your name','تاریخ رزرو':'Reservation Date','ساعت حضور':'Arrival Time','انتخاب ساعت':'Select a time','تعداد مهمان':'Number of Guests','۱ نفر':'1 guest','۲ نفر':'2 guests','۳ نفر':'3 guests','۴ نفر':'4 guests','۵ نفر':'5 guests','۶ نفر یا بیشتر':'6 guests or more','مناسبت (اختیاری)':'Occasion (optional)','بدون مناسبت':'No special occasion','تولد':'Birthday','سالگرد':'Anniversary','قرار کاری':'Business meeting','دورهمی خانوادگی':'Family gathering','توضیحات بیشتر':'Additional Notes','درخواست خاصی دارید؟':'Any special requests?','ثبت درخواست رزرو ↗':'Submit Reservation Request ↗',
-'بعضی طعم‌ها فقط خوشمزه نیستند؛ تبدیل به خاطره می‌شوند. رُیال برای همان لحظه‌ها ساخته شده.':'Some flavors are more than delicious; they become memories. Royal was made for those moments.','تجربه‌ای از مهمانان رُیال':'A Royal Guest Experience','طعم‌های اصیل، نگاه مدرن و میزبانی گرم؛ برای لحظه‌هایی که ارزش به‌یادماندن دارند.':'Authentic flavors, a modern touch, and warm hospitality for moments worth remembering.','دسترسی سریع':'Quick Links','ارتباط با ما':'Contact Us','ساعات کاری':'Opening Hours','تهران، خیابان نمونه':'Tehran, Example Street','شنبه تا پنجشنبه: ۱۲ تا ۲۳:۳۰':'Saturday–Thursday: 12:00–23:30','جمعه: ۱۳ تا ۰۰:۰۰':'Friday: 13:00–00:00','© ۲۰۲۶ رُیال رستوران — تمامی حقوق محفوظ است.':'© 2026 Royal Restaurant — All rights reserved.','ساخته‌شده برای عاشقان طعم و طراحی.':'Made for lovers of flavor and design.','پرداخت آنلاین در این نسخه فعال نیست. برای سفارش واقعی باید درگاه پرداخت و بک‌اند متصل شود.':'Online payment is unavailable in this demo. A payment gateway and backend are required for real orders.'};
-const faText={};Object.entries(enText).forEach(([fa,en])=>faText[en]=fa);
-function translatePage(toEnglish){
-  royalEnglish=!!toEnglish;
-  document.documentElement.lang=royalEnglish?'en':'fa';
-  document.documentElement.dir=royalEnglish?'ltr':'rtl';
-  document.body.classList.toggle('english-mode',royalEnglish);
-  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-  const nodes=[];
-  while(walker.nextNode()) nodes.push(walker.currentNode);
-  nodes.forEach(n=>{
-    if(!n.parentElement || ['SCRIPT','STYLE'].includes(n.parentElement.tagName) || n.parentElement.closest('#foodGrid,#cartItems,[data-filter]')) return;
-    if(!Object.prototype.hasOwnProperty.call(n,'__royalOriginal')) n.__royalOriginal=n.nodeValue;
-    const original=n.__royalOriginal;
-    if(!royalEnglish){ n.nodeValue=original; return; }
-    const key=original.trim();
-    const replacement=enText[key];
-    n.nodeValue=replacement ? original.replace(key,replacement) : original;
-  });
-  document.querySelectorAll('[data-filter]').forEach(b=>{
-    if(!Object.prototype.hasOwnProperty.call(b.dataset,'royalOriginal')){
-      const icon=b.querySelector('.filter-symbol');
-      b.dataset.royalIcon=icon?icon.outerHTML:'';
-      b.dataset.royalOriginal=b.textContent.trim();
-    }
-    const icon=b.dataset.royalIcon ? b.dataset.royalIcon+' ' : '';
-    const filter=b.dataset.filter;
-    b.innerHTML=icon+(royalEnglish?(catEnglish[filter]||b.dataset.royalOriginal):b.dataset.royalOriginal);
-  });
-  document.querySelectorAll('input,textarea,button,a,select,img,aside,form').forEach(el=>{
-    ['placeholder','aria-label','title','alt'].forEach(attr=>{
-      if(!el.hasAttribute(attr)) return;
-      const keyName='royalOriginal'+attr.replace(/-([a-z])/g,(_,c)=>c.toUpperCase());
-      if(!el.dataset[keyName]) el.dataset[keyName]=el.getAttribute(attr);
-      const original=el.dataset[keyName];
-      el.setAttribute(attr, royalEnglish ? (enText[original] || original) : original);
-    });
-  });
-  document.querySelectorAll('#reserveTime option,#guestCount option,#occasion option').forEach(opt=>{
-    if(!opt.dataset.royalOriginal) opt.dataset.royalOriginal=opt.textContent;
-    opt.textContent=royalEnglish ? (enText[opt.dataset.royalOriginal] || opt.dataset.royalOriginal) : opt.dataset.royalOriginal;
-  });
-  if(languageToggle){languageToggle.textContent=royalEnglish?'فا':'EN';languageToggle.title=royalEnglish?'Switch to Persian':'Switch to English';}
-  try{localStorage.setItem('royal-language',royalEnglish?'en':'fa')}catch(e){}
-  renderFoods(document.querySelector('.filter.active')?.dataset.filter||'all');
-  renderCart();
+let english=false;
+function toggleLang(){
+  english=!english;
+  alert(english?'English interface is planned for the next version.':'نسخه فارسی فعال است.');
 }
-if(royalEnglish) translatePage(true);
-languageToggle?.addEventListener('click',()=>translatePage(!royalEnglish));
-
-
-/* Product sample label is applied by CSS only to .food-card-top. */;
 </script>
 </body>
 </html>
